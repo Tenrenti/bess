@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bess De Guzman</title>
+<meta name="claude:search" content="A candlelit memorial page. A cut crystal heart hangs from a ribbon with a smiling portrait inside living smoke; it flips over to show three pictures in turn as light flashes across it, and the words below are handwritten stroke by stroke. Behind it, photographs appear and fade on a wall lit by flickering candles, with moving shadows. Drag to turn the heart, tap a photograph to see it larger. It opens in darkness with piano music, candles are lit one by one, a glow becomes the heart, the details are written, then photographs and yearbook messages appear in turn while the candles burn down and go out one by one; a farewell is written on the dark screen and it begins again. Also an in memoriam, tribute or remembrance ornament.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Idea: a crystal heart hangs in front of a wall of her photographs. The only light in the room is candlelight. */
+@font-face{font-family:Cin;font-weight:400 900;src:url(cinzel.woff2) format("woff2")}
+@font-face{font-family:Gar;src:url(garamond.woff2) format("woff2")}
+@font-face{font-family:Gar;font-style:italic;src:url(garamond-italic.woff2) format("woff2")}
+@font-face{font-family:Script;src:url(script.woff2) format("woff2")}
+@font-face{font-family:Bay;src:url(baybayin.woff2) format("woff2")}
+:root{color-scheme:dark;--g:#020100;--ink:#fbf1dd;--soft:#d9c19a;--ease:cubic-bezier(.45,.05,.25,1)}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--g);color:var(--ink);font:18px/1.5 Gar,"EB Garamond",Garamond,Georgia,serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{position:relative;height:100vh;height:100svh;overflow:hidden;background:#020100}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity 2.6s var(--ease)}
+#gl.on{opacity:1}
+#say{position:absolute;left:0;right:0;height:236px;pointer-events:none}
+#say::before{content:"";position:absolute;z-index:-1;left:50%;top:-9%;width:min(118%,760px);height:122%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(18,10,5,.80),rgba(18,10,5,.58) 55%,rgba(18,10,5,0))}
+.hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#say canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+#shine{opacity:0;-webkit-mask:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 130% 0/320% 100% no-repeat;mask:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 130% 0/320% 100% no-repeat}
+#shine.go{animation:pass 4.2s ease-in-out}
+@keyframes pass{0%{opacity:1;-webkit-mask-position:130% 0;mask-position:130% 0}100%{opacity:1;-webkit-mask-position:-30% 0;mask-position:-30% 0}}
+#bye{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.nib{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:radial-gradient(closest-side,#fffbe9 0 9%,rgba(255,214,130,.62) 24%,rgba(255,180,80,0));opacity:0;transition:opacity .7s;will-change:transform}
+</style>
+<header id="top">
+  <canvas id="gl" role="img" aria-label="Candles burning down beside a crystal heart hanging from a ribbon, with a portrait of Bess smiling. The heart turns over now and then to show another picture of her. Photographs appear and fade on the candlelit wall behind it."></canvas>
+  <div id="say">
+    <div class="hid"><p>In Our Hearts</p><h1>Aubrey Philamer “Bess” Tomas De Guzman</h1><p>July 14, 1990 – December 21, 2026</p><p>Solano, Nueva Vizcaya</p><p>PSHS-CVC 2003–2007</p></div>
+    <canvas id="ink" aria-hidden="true"></canvas><canvas id="shine" aria-hidden="true"></canvas><i id="nib" class="nib" aria-hidden="true"></i>
+  </div>
+  <style>
+  #lines{position:absolute;left:50%;bottom:1.8svh;transform:translateX(-50%);width:58vw;height:15.2svh;pointer-events:none}
+  #lines::before,#say::before{opacity:0;transition:opacity 3s var(--ease)}#lines.lit::before,.said #say::before{opacity:1}
+  #lines::before{content:"";position:absolute;inset:-14% -9%;background:radial-gradient(closest-side,rgba(14,8,4,.84),rgba(14,8,4,.60) 58%,rgba(14,8,4,0))}
+  #seal{position:absolute;left:50%;top:50%;height:104%;transform:translate(-50%,-50%);opacity:0;transition:opacity 3s var(--ease)}
+  #lines.seal #seal{opacity:.38;transition:opacity 4.5s var(--ease)}#lines.seal.lit #seal{opacity:.29}
+  #lines blockquote{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;justify-content:center;text-align:center;opacity:0;transform:translateY(8px);transition:opacity 1.9s var(--ease),transform 0s 1.9s}
+  #lines .on{opacity:1;transform:none;transition:opacity 2.4s var(--ease),transform 3s cubic-bezier(.2,.6,.2,1)}
+  #lines p{font-style:italic;font-size:var(--s,2.4svh);line-height:1.29;text-wrap:balance}
+  #lines footer{margin-top:.6svh;font-size:2.05svh;line-height:1.3;color:#ecd3a6}
+  #lines b{font:600 1.32em/1 Cin,Georgia,serif;color:#ffe09a}
+  #lines .bay{font:4.4svh/1.2 Bay;color:#ffe3ad}
+  @media (max-aspect-ratio:95/100){#lines{width:92vw;height:26svh;bottom:1svh}#seal{height:82%}#lines footer{font-size:clamp(15px,1.95svh,20px)}}
+  #tools{position:absolute;right:18px;bottom:18px;display:flex;gap:10px;transition:opacity .8s}
+  #tools button,#go{min-height:44px;padding:0 18px;border:1px solid #8d7148;border-radius:22px;background:#1b0f07;color:var(--ink);font:17px Gar,Georgia,serif;cursor:pointer}
+  #go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:58px;padding:0 32px;border-radius:29px;font-size:22px;color:#ffe9bd;transition:opacity 1.2s,visibility 0s 1.2s}
+  .playing #go{opacity:0;visibility:hidden}
+  #tools button:focus-visible,#go:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .playing.idle #tools{opacity:0;pointer-events:none}.playing.idle,.playing.idle #gl{cursor:none}
+  </style>
+  <div id="lines">
+    <img id="seal" src="pshs-logo-gold.png" alt="Philippine Science High School logo">
+    <blockquote><p>Since 1st year, she has been one of my best friends. She is the kind of person who has a strong personality; very independent and always on the go. Bess, as we call her, always has time to help and comfort us whenever we are down. She means a lot to everyone. I hope you will stay the same until the day we will meet again! Go Y.M.C.A.!</p><footer>Yannah, ’07 Yearbook</footer></blockquote>
+    <blockquote><p>The favorite companion of many people; you would feel at home with her.</p><footer>Clark, ’07 Yearbook</footer></blockquote>
+    <blockquote><p>Long engagement: 4 years. (haha!) The girl who cried for and with me.</p><footer>Mara, ’07 Yearbook</footer></blockquote>
+    <blockquote><p>Madaling siyang kaibiganin kasi approachable. Two years pa lang kaming classmates pero parang matagal na kaming magkakilala dahil madami na kaming alam sa isa’t-isa. Kasama ko sa lahat ng kalokohan. Masayang kasama at walang limit ang tawanan. Pero gaano man siyang ka-playful, responsible pa rin siya. Best actress sa teatro, at dakilang leader sa klase.</p><footer>Cheassy, ’07 Yearbook</footer></blockquote>
+    <blockquote><p>Sa galing niyang umarte, mapapaniwala ka niya lagi. Funny si Bess kaya masarap kasama. Magaling siyang leader, lahat kami napapatahimik niya pag sumigaw na siya. Napaka caring na friend. Kapag masama ang pakiramdam mo eh i-cocomfort ka niya. Nagbibigay din siya ng advice kung kinakailangan.</p><footer>Jerome, ’07 Yearbook</footer></blockquote>
+    <blockquote><p>Sobrang ingay, kalog, at nakakatuwa. Tawa ka ng tawa pag kasama mo siya dahil todo ang mga punchlines at sobrang patok. Magaling kumanta at sumayaw. Masasabihan mo rin ng gusto mong sabihin dahil maiintindihan ka niya no matter what.</p><footer>Crisselle, ’07 Yearbook</footer></blockquote>
+    <blockquote><p>Siya ang BEST leader na kilala ko! Mula noong nakilala ko siya noong 2nd year, mas sumaya ang buhay ko! Napakamasayahin niya, magaling siyang mag-act at mag deliver ng jokes. Mag joke ka sa kanya at makikita mo ang napaka-unique at cute na reaction niya. Napaka-lovable niya at magaling siyang magsalita, yung tipong makukuha mo talaga ang gusto niyang sabihin. All in all, talagang leader-type siya.</p><footer>Omar, ’07 Yearbook</footer></blockquote>
+    <blockquote><p>Si bes ang buong Encantadia</p><footer>Vincent, ’07 Yearbook</footer></blockquote>
+    <blockquote><p>A multi-talented girl that is rather bit shy to show off her talents, she can sing, dance, act and write poems. A good actress with a beautiful voice. She also let the crowd burst into tears when she cried onstage- a very proof in her acting. Trustworthy, caring, forgiving and fun to be with. She knows her limitations. She’s a friend that will stay with you forever!</p><footer>Billy, ’07 Yearbook</footer></blockquote>
+    <blockquote><p><b>A</b>n amazing <b>U</b>nique individual with <b>B</b>eautiful <b>R</b>are and <b>E</b>ndangered traits. <b>Y</b>es, that’s Bess!</p><footer>Racquel, ’07 Yearbook</footer></blockquote>
+    <blockquote><p>“Rock on, Batch ’07!”</p><footer>Bess, ’07 Yearbook</footer></blockquote>
+  </div>
+  <div id="tools"><button id="mute">Sound off</button><button id="big">Full screen</button></div>
+  <canvas id="bye" aria-hidden="true"></canvas><i id="nib2" class="nib" aria-hidden="true"></i>
+  <p class="hid">Paalam, Besang. Mahal ka namin.. PSHS-CVC Batch 2007</p>
+  <button id="go">Light the candles</button>
+  <audio id="tune" src="music.mp3" preload="auto"></audio>
+</header>
+
+<style>
+dialog{border:0;padding:0;margin:auto;background:none;max-width:none;max-height:none;opacity:0;transition:opacity .9s var(--ease)}
+dialog.in{opacity:1}
+dialog::backdrop{background:rgba(14,8,4,.95)}
+dialog img{display:block;max-width:94vw;max-height:82vh;border-radius:6px}
+dialog button{display:block;margin:14px auto 0;min-height:46px;padding:0 24px;border:1px solid #8d7148;border-radius:23px;background:#24150a;color:var(--ink);font:18px Gar,Georgia,serif;cursor:pointer}
+dialog button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+</style>
+<dialog id="full"><img alt=""><button>Close</button></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,V2=THREE.Vector2,V3=THREE.Vector3;
+const PH=[['dress',.8,'Bess in a maroon dress'],['reunion',1.5,'Bess with her batchmates at the school’s 30th anniversary'],['trio',1,'Bess with two friends'],['summit',.8,'Bess on a summit above the clouds'],['table1',1.5,'Bess and friends around a table at the anniversary'],['denim',.8,'Bess in a denim jacket'],['road',.8,'Friends gathered around Bess on the road'],['night',1.5,'Bess with batchmates at an evening get-together'],['bw',.8,'Bess in black and white'],['lunch',1.25,'Bess at a table with three friends'],['lilac',.8,'Bess in a lilac top'],['table2',1.5,'Bess resting her cheek on her hand, with friends'],['vote',1,'Bess and friends under her banner'],['duo',.8,'Bess and a friend'],['black',1,'Bess with hoop earrings'],['street',.8,'Bess and friends out on the street']];
+// ---- the pen: every letter is an outline plus the path a pen takes through it
+const ink=$('ink'),shine=$('shine'),nib=$('nib'),INK='#fbf1dd',GOLD='#ffe9bd',TALL=[[36,31,GOLD,11],[23.5,66,INK,17],[23.5,95,INK,17],[20.5,132,INK,23],[19,158,INK,23],[19,184,INK,23]],WIDE=[[68,50,GOLD,11],[44,110,INK,17],[44,110,INK,17],[33,165,INK,23],[28.5,206,INK,23],[28.5,244,INK,23]];
+let pen=null,sayTop=0;
+const sheet=(cv,nib,glow)=>({cv,nib,glow,c:cv.getContext('2d'),seq:[],n:0,done:false}),W1=sheet(ink,nib),W2=sheet($('bye'),$('nib2'),1);
+fetch('pen.json').then(r=>r.json()).then(j=>{for(const k in j.g){const g=j.g[k];g.p=new Path2D(g[0]);g.s=g[1].map(a=>{const c=[0];for(let i=2;i<a.length;i+=2)c.push(c[c.length-1]+Math.hypot(a[i]-a[i-2],a[i+1]-a[i-1]));return{a,c,l:c[c.length-1]}});g.l=g.s.reduce((a,s)=>a+s.l,0)}pen=j;layPen()}).catch(()=>document.querySelector('#say .hid').classList.remove('hid'));
+function sayAt(y){sayTop=y;$('say').style.top=y+'px';layPen()}
+function layPen(){if(!pen)return;const w=$('say').clientWidth,hh=$('top').clientHeight,tall=w/hh<.95,LOOK=tall?TALL:WIDE,k=tall?Math.min(1.42,w*.92/(23.5*pen.l[1][0]),hh/844):hh/1000,h=Math.round((tall?200:262)*k),nw=(pen.l[1][0]+.34+pen.l[2][0])*44*k,d=Math.min(devicePixelRatio||1,3);$('say').style.height=h+'px';
+ for(const c of[ink,shine]){c.width=w*d;c.height=h*d}W1.seq=[];let t=0;
+ pen.l.forEach(([em,upm,row],i)=>{const[fs,y,col,sp]=LOOK[i],q=fs*k/upm,x0=tall||i>2||!i?(w-em*fs*k)/2:(w-nw)/2+(i>1?(pen.l[1][0]+.34)*fs*k:0),by=y*k;for(const[id,gx,gy]of row){const g=pen.g[id],T=Math.max(.035,g.l/upm/sp);W1.seq.push({i,g,q:q*d,x:(x0+gx*q)*d,y:(by-gy*q)*d,col,t,T});t+=T+.012}t+=.28});
+ const sx=shine.getContext('2d');sx.shadowColor='rgba(255,214,130,.9)';sx.shadowBlur=9*d;for(const e of W1.seq){sx.setTransform(e.q,0,0,-e.q,e.x,e.y);sx.fillStyle='#fffdf4';sx.fill(e.g.p)}
+ // the farewell: two lines in the bold script, then the batch, each written in its own stretch of the music
+ const bc=$('bye'),BW=bc.clientWidth,BH=bc.clientHeight;bc.width=BW*d;bc.height=BH*d;W2.seq=[];const fz=tall?[BW*.88/pen.b[1][0],BW*.88/pen.b[1][0],BW*.70/pen.b[2][0]]:[BH*.125,BH*.125,BH*.043],yy=tall?[.43,.43+.0*1,.0]:[.40,.565,.715];
+ if(tall){yy[1]=yy[0]+fz[0]*1.25/BH;yy[2]=yy[1]+fz[0]*1.15/BH}
+ pen.b.forEach(([em,upm,row],i)=>{const fs=fz[i],q=fs/upm,tot=row.reduce((a,[id])=>a+pen.g[id].l,0),u=RO.bye[i][1]/tot;let t=RO.bye[i][0];for(const[id,gx,gy]of row){const g=pen.g[id],T=g.l*u;W2.seq.push({i,g,q:q*d,x:((BW-em*fs)/2+gx*q)*d,y:(BH*yy[i]-gy*q)*d,col:i<2?'#fff0cf':'#efd6a4',b:fs*(i<2?.17:.34)*d,t,T})}});
+ for(const S of[W1,W2]){for(let i=0;i<S.n;i++)letter(S,S.seq[i])}if(calm&&!W1.done){W1.seq.forEach(e=>letter(W1,e));W1.n=W1.seq.length;W1.done=true}plan()}
+function letter(S,e){const c=S.c;c.setTransform(e.q,0,0,-e.q,e.x,e.y);if(S.glow){c.save();c.shadowColor='rgba(255,176,72,.55)';c.shadowBlur=e.b;c.fillStyle=e.col;c.fill(e.g.p);c.restore();for(const o of S.seq){if(o===e)break;if(o.i!==e.i)continue;c.setTransform(o.q,0,0,-o.q,o.x,o.y);c.fillStyle=o.col;c.fill(o.g.p)}c.setTransform(e.q,0,0,-e.q,e.x,e.y)}c.fillStyle=e.col;c.fill(e.g.p)}
+function wipe(S){S.n=0;S.done=false;S.c.setTransform(1,0,0,1,0,0);S.c.clearRect(0,0,S.cv.width,S.cv.height);S.nib.style.opacity=0}
+function stroke(S,now){if(!pen||S.done||!S.seq.length)return;let tip=null;const c=S.c;
+ while(S.n<S.seq.length){const e=S.seq[S.n];if(now<e.t)break;if(now>=e.t+e.T){letter(S,e);S.n++;continue}
+  let L=(now-e.t)/e.T*e.g.l;c.save();c.setTransform(e.q,0,0,-e.q,e.x,e.y);c.clip(e.g.p,'nonzero');c.strokeStyle=e.col;c.lineWidth=e.g[2];c.lineCap=c.lineJoin='round';c.beginPath();
+  for(const s of e.g.s){c.moveTo(s.a[0],s.a[1]);let j=1;for(;j<s.c.length&&s.c[j]<=L;j++)c.lineTo(s.a[j*2],s.a[j*2+1]);let px=s.a[j*2-2],py=s.a[j*2-1];if(j<s.c.length){const r=Math.max(0,(L-s.c[j-1])/((s.c[j]-s.c[j-1])||1));px+=(s.a[j*2]-px)*r;py+=(s.a[j*2+1]-py)*r;c.lineTo(px,py)}tip=[e.x+px*e.q,e.y-py*e.q];L-=s.l;if(L<=0)break}
+  c.stroke();c.restore();break}
+ if(tip){const d=S.cv.width/S.cv.clientWidth;S.nib.style.opacity=1;S.nib.style.transform=`translate3d(${tip[0]/d}px,${tip[1]/d}px,0)`}else S.nib.style.opacity=0;if(S.n>=S.seq.length)S.done=true}
+function write(dt,f){ink.style.opacity=((.90+.10*f)*ss(RO.write-.1,RO.write+(calm?2:0),P)*(1-ss(RO.swell+.4,RO.swell+4.6,P))).toFixed(3);stroke(W1,P-RO.write);stroke(W2,P);
+ const bye=$('bye');bye.style.opacity=(P<RO.bye[0][0]-.1?0:1-ss(RO.fade[0],RO.fade[1],P)).toFixed(3);bye.style.transform=`scale(${(1+.035*ss(RO.bye[0][0],RO.fade[1],P)).toFixed(4)})`}
+
+const qs=[...document.querySelectorAll('#lines blockquote')],
+ // candles: left tall, right tallest, right inner, left middle, left short. 'out' is when each has burned away; the last goes out in the music's pause
+ RO={lit:[2.16,3.76,7.16,5.36,9.92],out:[241,261,199,153,107],glow:8.2,heart:11.5,flash:15.0,write:19.2,end:249.6,swell:250.6,bye:[[264.9,3.1],[269.3,3.3],[273.8,3.4]],fade:[282.2,286.2],all:286.3};
+let P=-1,playing=false,qi=-1;
+function plan(){const w=W1.seq.length?W1.seq[W1.seq.length-1].t+W1.seq[W1.seq.length-1].T:12;RO.photos=RO.write+w+.8;RO.says=RO.photos+7;RO.logo=RO.write+(W1.seq.find(e=>e.i===5)||{t:w}).t;
+ // reading time follows the length of each message, scaled so the last one ends exactly on time
+ const L=qs.map(q=>Math.max(7.6,4+q.textContent.length*.06)),k=(RO.end-RO.says-2.1*(L.length-1))/L.reduce((a,b)=>a+b,0);let t=RO.says;RO.q=L.map(l=>{const a=t,b=a+l*k;t=b+2.1;return[a,b]})}
+const tune=$('tune');
+function begin(){resetShow();P=0;playing=true;document.body.classList.add('playing');tune.currentTime=0;tune.play().catch(()=>{})}
+// the picture follows the music's own clock, so the two can never drift apart
+function tick(real){const c=tune.currentTime;if(!tune.paused&&!tune.ended&&c>0){const d=c-(P+real);P+=real+(Math.abs(d)>.3?d:d*.08)}else P+=Math.min(.25,real)}
+$('go').onclick=begin;$('mute').onclick=e=>{tune.muted=!tune.muted;e.currentTarget.textContent=tune.muted?'Sound on':'Sound off'};
+document.addEventListener('visibilitychange',()=>{if(!playing)return;document.hidden?tune.pause():tune.play().catch(()=>{})});
+
+// each message takes the largest size that still fits its space
+function fit(){const b=$('lines').clientHeight;for(const q of qs){const p=q.querySelector('p');if(!p)continue;let lo=11,hi=innerHeight*.031;for(let i=0;i<9;i++){const m=(lo+hi)/2;p.style.setProperty('--s',m+'px');if([...q.children].reduce((a,c)=>a+c.offsetHeight,0)+innerHeight*.008<=b)lo=m;else hi=m}p.style.setProperty('--s',lo.toFixed(1)+'px')}}
+document.fonts.ready.then(fit);addEventListener('resize',fit);fit();
+function say(){let k=-1;if(RO.q)RO.q.forEach((q,i)=>{if(P>=q[0]&&P<q[1])k=i});document.body.classList.toggle('said',P>RO.write-1&&P<RO.end+4);$('lines').classList.toggle('lit',P>RO.says-1.5&&P<RO.end+.5);$('lines').classList.toggle('seal',P>=RO.logo&&P<RO.end+1.5);if(k===qi)return;qi=k;qs.forEach((q,i)=>q.classList.toggle('on',i===k))}
+// full screen, and a clean picture when the mouse rests
+let rest;const wake=()=>{document.body.classList.remove('idle');clearTimeout(rest);rest=setTimeout(()=>document.body.classList.add('idle'),4500)};for(const e of['pointermove','pointerdown','keydown'])addEventListener(e,wake);wake();
+const big=$('big');big.onclick=()=>{const d=document,p=d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.();if(p)p.catch(()=>big.remove());else if(!d.fullscreenElement&&!d.documentElement.requestFullscreen)big.remove();navigator.wakeLock?.request('screen').catch(()=>{})};
+document.addEventListener('fullscreenchange',()=>big.textContent=document.fullscreenElement?'Exit full screen':'Full screen');
+const cv=$('gl'),rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(4711),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
+let gl;try{gl=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){}
+if(gl){
+let sharp=1;const res=()=>gl.setPixelRatio(sharp*Math.min(devicePixelRatio||1,2,Math.sqrt(3.8e6/(cv.clientWidth*cv.clientHeight||1))));gl.sortObjects=true;
+const sc=new THREE.Scene,cam=new THREE.PerspectiveCamera(26,1,10,9000),TL=new THREE.TextureLoader,tex=u=>{const t=TL.load(u);t.anisotropy=4;return t};
+// ---- shared candlelight: three flames, each x, y (screen px, y up) and strength
+const U={am:{value:0},t:{value:0},fl:{value:[new V3,new V3,new V3]},R:{value:new V2(1,1)}};
+const LIGHT=`uniform float am;uniform vec3 fl[3];uniform vec2 R;uniform float t;
+float candle(vec2 p){float s=0.;for(int i=0;i<3;i++){vec2 d=(p-fl[i].xy)/R.y;d.x*=1.12;float r=length(d);s+=fl[i].z*(.46/(1.+r*r*8.)+.42*exp(-r*r*46.));}return s;}
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}`;
+const VS=`varying vec2 u;varying vec2 w;void main(){u=uv;vec4 p=modelMatrix*vec4(position,1.);w=p.xy*PSC;gl_Position=projectionMatrix*viewMatrix*p;}`;
+const mat=(fs,un={},o={},k=1)=>new THREE.ShaderMaterial({vertexShader:VS.replace('PSC',k.toFixed(5)),fragmentShader:'varying vec2 u;varying vec2 w;'+LIGHT+fs,uniforms:Object.assign({am:U.am,t:U.t,fl:U.fl,R:U.R},un),transparent:true,depthTest:false,depthWrite:false,...o});
+const quad=new THREE.PlaneGeometry(1,1),add=(m,ord,par=sc)=>{const q=new THREE.Mesh(quad,m);q.renderOrder=ord;q.frustumCulled=false;par.add(q);return q};
+// ---- wall
+const wall=add(mat(`void main(){vec2 p=u*R;float n=vn(p/R.y*7.)*.5+vn(p/R.y*19.)*.3+vn(p/R.y*70.)*.2;
+ float l=candle(p)*(.8+.34*n);l+=.05*vn(p/R.y*2.2+vec2(t*.10,-t*.16))*l*5.;
+ vec3 c=mix(vec3(.030,.016,.008),vec3(.215,.122,.043),smoothstep(.05,.72,l));c=mix(c,vec3(.60,.385,.135),smoothstep(.55,1.75,l));
+ c*=1.-.42*smoothstep(.45,1.05,length((u-vec2(.5,.42))*vec2(.95,1.1)));float ty=R.y*.118,tb=smoothstep(ty+1.5,ty-1.5,p.y);if(tb>0.){float q=(ty-p.y)/ty,gr=vn(vec2(p.x/R.y*3.,p.y/R.y*90.))*.6+vn(vec2(p.x/R.y*9.,p.y/R.y*210.))*.4;vec3 tc=mix(vec3(.050,.026,.012),vec3(.36,.205,.078),smoothstep(.05,1.5,l))*(.55+.55*gr)*(.55+.45*q);
+  for(int i=0;i<3;i++){float dx=(p.x-fl[i].x)/(R.y*.045);tc+=vec3(1.,.66,.26)*fl[i].z*exp(-dx*dx)*.20*(.5+.5*gr)*(1.-q*.55);}c=mix(c,tc,tb*.92);}
+ c*=am;c+=(h2(p)-.5)*.014*(.25+.75*am);gl_FragColor=vec4(c,1.);}`),0);
+// ---- soft lights far behind, like the lights of a Christmas tree
+const bok=Array.from({length:15},(_,i)=>{const red=i%6==5,m=add(mat(`uniform vec3 c;uniform float a;void main(){float r=length(u-.5)*2.;float d=smoothstep(1.,.72,r)*(.62+.38*smoothstep(.35,.95,r));gl_FragColor=vec4(c,d*a);}`,{c:{value:new THREE.Color(red?'#8e1d10':i%3?'#e0a03c':'#ffdf9a')},a:{value:0}},{blending:THREE.AdditiveBlending}),1);
+ const side=i%2,x=side?.66+.33*rnd():.01+.33*rnd();return{m,x,y:.10+.86*((i*.618+rnd()*.12)%1),s:.03+.06*rnd(),k:(red?.26:.09+.15*rnd()),p:rnd()*9}});
+// ---- photo prints and the shadows they throw
+const SHF=`uniform vec2 s;uniform float a,b;void main(){vec2 q=abs(u-.5)*(s+4.*b)-(s*.5-b*.4);float d=length(max(q,0.))+min(max(q.x,q.y),0.);gl_FragColor=vec4(.03,.012,.0,a*(1.-smoothstep(-b*.6,b*1.5,d)));}`;
+const PRF=`uniform sampler2D m;uniform vec2 s;uniform float a;void main(){float b=min(s.x,s.y)*.045;vec2 q=u*s,e=min(q,s-q);float in_=smoothstep(b-.8,b+.8,min(e.x,e.y));
+ vec3 c=texture2D(m,clamp((q-b)/(s-2.*b),0.,1.)).rgb;float g=dot(c,vec3(.34,.5,.16));c=mix(vec3(g),c,.5);vec3 k=mix(vec3(.90,.84,.72),c,in_);
+ float l=candle(w+R*.5);vec3 warm=mix(vec3(1.,.74,.42),vec3(1.,.90,.68),smoothstep(.1,1.2,l));k*=warm*(.60*am+.48*smoothstep(.1,1.2,l));
+ k+=vec3(1.,.8,.45)*.05*smoothstep(.55,1.,vn(vec2(q.x/s.x*2.+t*.13,q.y/s.y*2.-t*.09)))*l;gl_FragColor=vec4(k,a*smoothstep(0.,1.4,min(e.x,e.y)));}`;
+const maps=PH.map(p=>tex(`pr/${p[0]}.jpg`)),slots=[];
+// ---- candles
+const CX=[0,1,2,3,4],CL=[[.041,.0205],[.958,.0215],[.912,.0180],[.087,.0172],[.129,.0160]],CP=[[.075,.021],[.925,.022],[.82,.017],[.185,.017],[.275,.015]],STUB=.020,H0=RO.lit.map((l,i)=>STUB+(RO.out[i]-l)*.32/(RO.out[1]-RO.lit[1]));
+const BOD=`uniform float s,o,ht,h0,k,br,em,hw,yb;uniform vec2 z;
+float H(float n){return fract(sin(n*91.7+k*13.3)*4375.5);}
+void over(inout vec4 a,vec3 c,float m){a=vec4(mix(a.rgb,c,m),max(a.a,m));}
+vec4 wax(vec2 p){const float e=.20;float w=hw*(1.+.020*sin(p.y/hw*1.5+k*9.)+.012*sin(p.y/hw*4.1+k*5.)),X=p.x/w,nx=clamp(X,-1.,1.),ar=sqrt(max(0.,1.-nx*nx));vec4 r=vec4(0.);
+ vec3 side=vec3(1.,.74,.42)*am*.15;
+ // pool of set wax around the foot
+ float an=atan(p.y/e,p.x),pr=hw*(1.04+.62*br)*(1.+.09*sin(an*3.+k*11.)+.05*sin(an*7.+k*4.)),pd=length(vec2(p.x,p.y/(e*1.12)))/pr;float near=exp(-max(0.,ht/hw)*.55);
+ over(r,(vec3(1.,.74,.40)*o*(.10+1.0*near)+side*1.1)*(.62+.38*smoothstep(1.,.45,pd)),smoothstep(.8,-.8,(pd-1.)*pr*(.24+.76*abs(p.x)/pr))*smoothstep(0.,.06,br));
+ float rim=ht+hw*(.060*sin(nx*2.6+k*7.)+.038*sin(nx*6.3+k*3.)),lip=rim-hw*e*ar,bot=-hw*e*ar;
+ float dn=max(0.,(ht-p.y)/hw);float glow=exp(-dn*.66)*.84+exp(-dn*.19)*.36;vec3 tc=mix(vec3(1.,.82,.53),vec3(.93,.50,.19),smoothstep(0.,3.4,dn));
+ vec3 bc=tc*glow*o*(.60+.40*ar)+side*(.45+.55*ar);bc*=.93+.09*vn(p/hw*4.)+.05*vn(p/hw*17.);
+ float bm=smoothstep(w+.8,w-.8,abs(p.x))*step(bot,p.y)*smoothstep(lip+3.2,lip+1.6,p.y);over(r,bc,bm);
+ // drips that ran down and set; they stay on the wax as the candle gets shorter
+ for(int i=0;i<8;i++){float f=float(i),x=(H(f)*1.86-.93)*hw,yE=h0*(.04+.90*H(f+20.)),q=hw*(.055+.060*H(f+40.));float xr=clamp(x/w,-1.,1.),tp=ht-hw*e*sqrt(1.-xr*xr);if(yE<tp-q){vec2 d=vec2(p.x-x-hw*.02*sin(p.y/hw*2.+f),p.y-clamp(p.y,yE,tp));float bulb=1.+.55*exp(-pow((p.y-yE)/(q*1.6),2.));float L=length(d)-q*bulb;float n=clamp(d.x/(q*bulb),-1.,1.);
+  vec3 dc=bc*(1.12-.34*abs(n))+vec3(1.,.86,.60)*o*glow*.22*exp(-pow((n+.35)*3.,2.));dc=mix(dc,(tc*glow*o+side)*.95,.35);over(r,dc,smoothstep(.8,-.8,L)*step(p.y,tp+q));}}
+ // rim and the melted pool under the flame
+ float el=length(vec2(X,(p.y-rim)/(hw*e)));float ring=smoothstep(.78,.90,el);vec3 pool=mix(vec3(1.,.93,.67),vec3(.98,.70,.33),smoothstep(0.,.86,el))*o*.98+side*.9;vec3 wall=vec3(1.,.88,.62)*(o*.90)+side*1.25;
+ vec3 top=mix(pool,wall,ring);top+=vec3(1.,.97,.85)*o*.55*exp(-pow((X-.34)*7.,2.)-pow((p.y-rim+hw*.04)/(hw*.035),2.));float gw=length(vec2(X/w,(p.y-rim)/(hw*hw*e*e)))/max(el,.2);over(r,top,smoothstep(.75,-.75,(el-1.)/gw));
+ // wick, with an ember for a moment after the flame dies
+ float wy=(p.y-ht+hw*.02)/hw,wx=p.x/hw-.05*sin(wy*4.);float wm=smoothstep(.052,.030,abs(wx))*step(0.,wy)*step(wy,.40);over(r,mix(vec3(.10,.045,.018)*(o+am*.5),vec3(1.,.36,.08)*(.4+em),em*smoothstep(.20,.38,wy)),wm);
+ return r;}
+void main(){vec2 p=vec2((u.x-.5)*z.x,u.y*z.y-yb);float g=-hw*.20;vec4 c=wax(p);if(p.y<g+hw*.1){vec4 m=wax(vec2(p.x+hw*.03*vn(p*.3),2.*g*1.1-p.y));float f=.30*exp((p.y-g)/(hw*1.3));c=vec4(mix(m.rgb*1.05,c.rgb,c.a),max(c.a,m.a*f));}gl_FragColor=c;}`;
+const SMO=`uniform float a,age,k;void main(){float y=u.y,x=(u.x-.5)*2.;float w=.10*sin(y*7.5-t*1.5+k*5.)*y+.17*sin(y*3.2-t*.85+k*2.)*y+.16*(vn(vec2(y*5.-t*1.1,k*9.))-.5)*y;float d1=(x-w)/(.016+.05*y+.10*y*y),d2=(x-w*1.25-.05*sin(y*11.-t*1.9))/(.012+.03*y+.05*y*y);
+ float g=(exp(-d1*d1)*.55+exp(-d2*d2)*.45)*(.55+.6*vn(vec2(x*5.,y*9.-t*1.6)));g*=pow(1.-y,1.25)*smoothstep(0.,.03,y)*smoothstep(age*.34,age*.34-.22,y);gl_FragColor=vec4(vec3(.74,.66,.56)*(.35+.65*am+.25*exp(-y*6.)),g*a*.62);}`;
+const FLA=`uniform float s,ln,k;void main(){vec2 p=vec2((u.x-.5)*2.,u.y*1.12-.06);p.x-=ln*p.y*p.y*.75+sin(p.y*5.-t*3.1+k*9.)*.055*p.y;float y=clamp(p.y,0.001,1.);
+ float wd=.40*pow(y,.42)*pow(1.-y,.72)*1.75+.001;float d=abs(p.x)/wd;float on=step(0.,p.y)*step(p.y,1.);float a=smoothstep(1.16,.50,d)*on*smoothstep(1.,.86,y)*smoothstep(0.,.05,y);
+ float co=smoothstep(.95,.1,d)*smoothstep(1.,.35,y);vec3 c=mix(vec3(1.,.55,.13),vec3(1.,.86,.46),co);c=mix(c,vec3(1.,.98,.86),smoothstep(.45,.95,co)*smoothstep(.04,.3,y));c=mix(vec3(.30,.34,.62),c,smoothstep(.0,.16,y));a*=mix(.42,1.,smoothstep(.02,.20,y));a*=1.-.40*exp(-pow((y-.13)*11.,2.)-pow(p.x*9.,2.));
+ gl_FragColor=vec4(c,a*s);}`;
+const HAL=`uniform float s;void main(){float r=length(u-.5)*2.;float g=pow(max(0.,1.-r),2.4);gl_FragColor=vec4(vec3(1.,.72,.30),g*.40*s);}`;
+const cans=CX.map(i=>{const v=x=>({value:x}),q={z:v(new V2(10,10)),s:v(1),o:v(0),ht:v(10),h0:v(10),k:v(i*.73+.21),br:v(0),em:v(0),hw:v(10),yb:v(10)},ln=v(0),sm={a:v(0),age:v(0),k:v(i*1.7)};return{...q,ln,sm,b:add(mat(BOD,q),30),h:add(mat(HAL,{s:q.s},{blending:THREE.AdditiveBlending}),31),f:add(mat(FLA,{s:q.s,ln,k:v(i)}),32),m:add(mat(SMO,sm),33)}});
+const flick=(t,k)=>calm?1:1+.075*Math.sin(t*2.3+k*4)+.055*Math.sin(t*5.1+k*7.7)*Math.sin(t*.61+k)+.04*Math.sin(t*9.7+k*2.1)*Math.sin(t*.9+k*3)-.10*Math.pow(Math.max(0,Math.sin(t*.37+k*2.6)),18);
+const sway=(t,k)=>calm?0:.20*Math.sin(t*.83+k*1.9)+.12*Math.sin(t*2.1+k*5)+.16*Math.sin(t*.29)*Math.sin(t*1.3+k);
+
+// ---- crystal heart, one unit is half its width
+const bz=(a,b,c,d,t)=>{const q=1-t;return a*q*q*q+3*b*q*q*t+3*c*q*t*t+d*t*t*t},SEG=[[[0,.735],[.09,.90],[.27,.945],[.46,.935]],[[.46,.935],[.80,.92],[1,.68],[1,.35]],[[1,.35],[1,.0],[.68,-.38],[0,-.965]]];
+const half=[];SEG.forEach((s,j)=>{const n=[4,5,8][j];for(let i=0;i<n;i++){const t=(i+(i&&(rnd()-.5)*.35))/n;half.push([bz(s[0][0],s[1][0],s[2][0],s[3][0],t),bz(s[0][1],s[1][1],s[2][1],s[3][1],t)])}});
+const O=[...half,[0,-.965],...half.slice(1).reverse().map(p=>[-p[0],p[1]])],N=O.length;
+const I=O.map((p,i)=>{const a=O[(i+N-1)%N],b=O[(i+1)%N];let e=[p[0]-a[0],p[1]-a[1]],f=[b[0]-p[0],b[1]-p[1]],l=Math.hypot(...e),m=Math.hypot(...f);const n1=[e[1]/l,-e[0]/l],n2=[f[1]/m,-f[0]/m];let n=[n1[0]+n2[0],n1[1]+n2[1]];const k=Math.hypot(...n)||1;n=[n[0]/k,n[1]/k];const cs=Math.max(.62,n[0]*n1[0]+n[1]*n1[1]),w=.084*(p[0]===0?1:.80+rnd()*.42)/cs;return[p[0]+n[0]*w,p[1]+n[1]*w]});
+const TH=.085,pos=[],nor=[],bar=[],smo=[],BC=[[1,0,0],[0,1,0],[0,0,1]];
+const tri=(a,b,c,z)=>{const A=new V3(...a),B=new V3(...b),C=new V3(...c),n=B.clone().sub(A).cross(C.clone().sub(A)).normalize();if(n.z*z<0)n.negate();[A,B,C].forEach((v,i)=>{pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);bar.push(...BC[i]);smo.push(v.x*.9,v.y*.9,z*.4)})};
+const oz=O.map(()=>(rnd()-.5)*.028);
+const ring=z=>{for(let i=0;i<N;i++){const j=(i+1)%N,h=z*TH,o0=[...O[i],oz[i]],o1=[...O[j],oz[j]],a=[...I[i],h],b=[...I[j],h],r=.40+rnd()*.25,q=mix(.35,.65,rnd()),mx=mix(mix(O[i][0],O[j][0],q),mix(I[i][0],I[j][0],q),r),my=mix(mix(O[i][1],O[j][1],q),mix(I[i][1],I[j][1],q),r),mz=h*(.60+rnd()*.26),M=[mx,my,mz];
+  if(i%2){tri(o0,o1,M,z);tri(o1,b,M,z);tri(b,a,M,z);tri(a,o0,M,z)}else{tri(o0,o1,a,z);tri(o1,b,a,z)}}};
+const bevel=z=>{pos.length=nor.length=bar.length=smo.length=0;ring(z);const g=new THREE.BufferGeometry;for(const[k,v]of[['position',pos],['normal',nor],['bar',bar],['smo',smo]])g.setAttribute(k,new THREE.Float32BufferAttribute(v,3));return g};
+// what the facets see: a dark room, candle flames, a few cold window glints
+const en=document.createElement('canvas');en.width=1024;en.height=512;{const x=en.getContext('2d'),g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,'#0c0a0c');g.addColorStop(.45,'#2b1c10');g.addColorStop(1,'#5a3817');x.fillStyle=g;x.fillRect(0,0,1024,512);
+ const blob=(X,Y,r,c,sx=1)=>{for(const o of[-1024,0,1024]){x.save();x.translate(X+o,Y);x.scale(sx,1);const q=x.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,c);q.addColorStop(.45,c);q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(-r,-r,2*r,2*r);x.restore()}};
+ for(let i=0;i<34;i++)blob(rnd()*1024,rnd()*512,30+rnd()*70,`rgba(8,6,6,${.4+rnd()*.5})`,.5+rnd());
+ for(let i=0;i<46;i++)blob(rnd()*1024,rnd()*512,10+rnd()*44,['#ffd98c','#e9a645','#fff3d6','#cfdbe4','#8fa5b5','#f7e8c8','#6e7f8c'][i%7],.35+rnd()*.9);
+ for(let i=0;i<14;i++)blob(rnd()*1024,60+rnd()*400,8+rnd()*13,'#ffffff',.3+rnd()*2);}
+const env=new THREE.CanvasTexture(en);env.wrapS=THREE.RepeatWrapping;env.minFilter=THREE.LinearFilter;env.generateMipmaps=false;
+const FL={sw:{value:-9},fw:{value:0}},HR={value:0};
+const cut=z=>new THREE.ShaderMaterial({uniforms:{e:{value:env},f:{value:1},L:{value:new V3},sw:FL.sw,fw:FL.fw,hr:HR},transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,extensions:{derivatives:true},
+ vertexShader:`attribute vec3 bar,smo;varying vec3 b,n,v;varying vec2 h;void main(){b=bar;h=position.xy;vec4 p=modelMatrix*vec4(position,1.);n=normalize(mat3(modelMatrix)*normalize(normal+smo*.22));v=normalize(p.xyz-cameraPosition);gl_Position=projectionMatrix*viewMatrix*p;}`,
+ fragmentShader:`uniform sampler2D e;uniform float f,sw,fw,hr;uniform vec3 L;varying vec3 b,n,v;varying vec2 h;vec3 E(vec3 d){return texture2D(e,vec2(atan(d.x,d.z)*.15915+.5,acos(clamp(d.y,-1.,1.))*.31831),-.5).rgb;}
+ void main(){vec3 N=normalize(n),V=normalize(v);if(dot(N,V)>0.)N=-N;vec3 r=reflect(V,N);vec3 T=vec3(E(refract(V,N,.640)).r,E(refract(V,N,.655)).g,E(refract(V,N,.672)).b);float F=.10+.90*pow(1.-max(0.,-dot(N,V)),2.6);
+ vec3 c=T*vec3(.62,.65,.66)+E(r)*(F*1.25+.16);c=mix(c,c*vec3(1.10,.98,.80),.5);float g=pow(max(0.,dot(r,normalize(L))),42.);c+=vec3(1.,.93,.74)*g*1.5;c*=f;float bd=dot(h,vec2(.88,.40))-sw;c+=(vec3(1.,.95,.82)*(.45+.9*length(T)))*exp(-bd*bd*9.)*fw;
+ vec3 q=b/fwidth(b);float ed=1.-smoothstep(.2,1.5,min(q.x,min(q.y,q.z)));c=c*1.16+vec3(1.,.96,.86)*ed*.12;gl_FragColor=vec4(c*hr,${z>0?'.95':'.55'}*smoothstep(0.,.5,hr));}`});
+const piv=new THREE.Group,hang=new THREE.Group,heart=new THREE.Group;sc.add(piv);piv.add(hang);hang.add(heart);
+const cb=cut(-1),cf=cut(1),mk=(g,m,o,par=heart)=>{const q=new THREE.Mesh(g,m);q.renderOrder=o;q.frustumCulled=false;par.add(q);return q};
+mk(bevel(-1),cb,40);
+const sh=new THREE.Shape(I.map(p=>new V2(...p))),face=new THREE.ShapeGeometry(sh);
+const fill=mk(face,new THREE.MeshBasicMaterial({color:'#0d0603',transparent:true,opacity:.66,depthTest:false,depthWrite:false,side:2}),41);fill.position.z=-TH*.9;
+const pl=(m,w,h,x,y,z,o)=>{const q=mk(quad,new THREE.MeshBasicMaterial({map:m,transparent:true,depthTest:false,depthWrite:false,side:2}),o);q.scale.set(w,h,1);q.position.set(x,y,z);return q};
+// living smoke: drawn small every frame, then lit from the candles below
+const soft=(pts,k,blur,extra)=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.shadowColor='#070301';x.shadowBlur=blur;x.shadowOffsetX=600;x.fillStyle='#000';x.beginPath();pts.forEach((p,i)=>x[i?'lineTo':'moveTo'](128-600+p[0]*k,128-p[1]*k));x.closePath();x.fill();if(extra)x.fillRect(122-600,0,12,66);return new THREE.CanvasTexture(c)};
+const rt=new THREE.WebGLRenderTarget(460,400,{depthBuffer:false,stencilBuffer:false}),ssc=new THREE.Scene,scam=new THREE.OrthographicCamera(-.5,.5,.5,-.5,-1,1),SM={T:{value:60},st:{value:0},f:{value:1},m:{value:soft(I,104,34)}};
+ssc.add(new THREE.Mesh(quad,new THREE.ShaderMaterial({uniforms:SM,depthTest:false,depthWrite:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`precision highp float;varying vec2 u;uniform float T,st,f;uniform sampler2D m;
+vec2 g(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453)*2.-1.;}
+float n(vec2 p){vec2 i=floor(p),q=fract(p),w=q*q*q*(q*(q*6.-15.)+10.);return mix(mix(dot(g(i),q),dot(g(i+vec2(1,0)),q-vec2(1,0)),w.x),mix(dot(g(i+vec2(0,1)),q-vec2(0,1)),dot(g(i+vec2(1,1)),q-vec2(1,1)),w.x),w.y);}
+const mat2 R2=mat2(1.6,1.2,-1.2,1.6);
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=R2*p+3.1;a*=.47;}return s;}
+float dens(vec2 q,vec2 w){return fb(q*.95+w)*1.45+.52;}
+void main(){vec2 p=(u-.5)*vec2(2.02,1.756)+vec2(0.,.02);float a=T*.032;vec2 q=p*1.55+vec2(.12*sin(T*.025),-a*1.55);
+ vec2 w=vec2(fb(q+vec2(0.,a*.6)),fb(q+vec2(5.2,1.3-a*.5)));vec2 r=vec2(fb(q*1.25+w*2.4+vec2(1.7,9.2+a*.7)),fb(q*1.25+w*2.4+vec2(8.3-a*.6,2.8)));vec2 k=r*(.72+st*.5)+w*.62;
+ float d=dens(q,k),d2=dens(q+vec2(.06,-.20),k),d3=dens(q+vec2(-.22,.16),k);float lit=clamp(.50+(d-d2)*.95+(d-d3)*.45+(d-.5)*.30,.06,1.25);
+ float e=length(p*vec2(.98,1.12)-vec2(0.,.06))+w.x*.42+r.y*.20;float env=smoothstep(1.08,.46,e)*smoothstep(.12,.72,texture2D(m,vec2(.5)+p*.40625).a);
+ float al=smoothstep(.06,.92,d)*env;al=min(.96,al*1.22);
+ vec3 c=mix(vec3(.86,.61,.44),vec3(.86,.82,.79),smoothstep(.30,-.45,p.y+p.x*.25+w.y*.7));c=mix(c,vec3(.74,.55,.40),smoothstep(.0,.9,p.x+w.x*.5));c*=.24+1.08*lit;c*=mix(1.,f,.8);
+ gl_FragColor=vec4(c*al,al);}`})));
+const smo_=(o,z,w,h,y,fs,un={})=>{const q=mk(quad,new THREE.ShaderMaterial({uniforms:Object.assign({s:{value:rt.texture},hr:HR},un),transparent:true,depthTest:false,depthWrite:false,side:2,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform sampler2D s;uniform float hr;'+fs.replace(/}\s*$/,'gl_FragColor*=hr;}')}),o);q.scale.set(w,h,1);q.position.set(0,y,z);return q};
+smo_(42,-.07,2.02,1.756,.02,'void main(){gl_FragColor=texture2D(s,u);}');
+// her three pictures, eyes at the same point; each one forms out of the smoke
+const pics=['p1.webp','p2.webp','p3.webp'].map(u=>TL.load(u,t=>gl.initTexture(t))),PU={hm:SM.m,m:{value:pics[0]},dis:{value:0},c:{value:new V3(1,1,1)}};pics.forEach(t=>t.anisotropy=4);
+const ZP=1.16,por=smo_(44,0,1.5*ZP,1.36*ZP,-.145,`uniform sampler2D hm;uniform sampler2D m;uniform float dis;uniform vec3 c;void main(){vec4 k=texture2D(m,u);vec4 q=texture2D(s,u*.8+.1),q2=texture2D(s,u.yx*1.3-.1);float n=clamp(q.a*.62+q2.a*.45,0.,1.);float e=smoothstep(dis*1.32-.32,dis*1.32,n+.001);
+ vec3 col=k.rgb*c;col=mix(col,vec3(.95,.72,.48),(1.-e)*.55*step(.001,dis));vec2 hp=(u-.5)*vec2(1.5,1.36)*1.16+vec2(0.,-.145);float a=k.a*e*smoothstep(.30,.80,texture2D(hm,vec2(.5)+hp*.40625).a);gl_FragColor=vec4(col*a,a);}`,PU);
+// thin wisps drift in front of her shoulders, never over her face
+smo_(45,.045,2.02,1.756,.02,`void main(){vec4 q=texture2D(s,vec2(1.-u.x,u.y*.92+.05));vec2 p=(u-.5)*vec2(2.02,1.756)+vec2(0.,.02);float a=smoothstep(.34,.72,length((p-vec2(0.,.12))*vec2(1.05,.92)))*smoothstep(.22,-.25,p.y)*.42;gl_FragColor=q*a;}`);
+// script and engraving
+const tc=document.createElement('canvas');tc.width=2048;tc.height=820;const tt=new THREE.CanvasTexture(tc);tt.anisotropy=8;const WU={m:{value:tt}},word=smo_(46,.06,1.20,1.20*820/2048,-.465,`uniform sampler2D m;void main(){vec4 k=texture2D(m,u);gl_FragColor=vec4(k.rgb*k.a,k.a);}`,WU);word.visible=false;
+const engrave=()=>{const x=tc.getContext('2d');x.clearRect(0,0,2048,820);x.fillStyle=x.strokeStyle='#fffaf0';x.shadowColor='rgba(20,8,0,.75)';x.shadowBlur=30;x.textAlign='center';x.font='272px Script,cursive';x.lineWidth=9;x.strokeText('In Our Hearts',1024,300);x.fillText('In Our Hearts',1024,300);x.shadowBlur=0;x.strokeText('In Our Hearts',1024,300);const w=x.measureText('In Our Hearts').width/2;
+ x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(1024-w+34,196);x.bezierCurveTo(1024-w-20,130,1024-w-70,140,1024-w-112,186);x.moveTo(1024+w-22,292);x.bezierCurveTo(1024+w+40,298,1024+w+60,214,1024+w+112,206);x.stroke();
+ x.shadowBlur=30;x.font='600 150px Cin,serif';x.fillText('“Bess”',1024,508);x.fillText('“Bess”',1024,508);tt.needsUpdate=true};
+engrave();Promise.all(['272px Script','500 104px Cin'].map(f=>document.fonts.load(f))).then(engrave,()=>{});
+// a faint sheen that slides over the polished face as it turns
+const sheen=mk(face,new THREE.ShaderMaterial({uniforms:{e:{value:env},f:{value:1},sw:FL.sw,fw:FL.fw},transparent:true,depthTest:false,depthWrite:false,side:2,blending:THREE.AdditiveBlending,vertexShader:`varying vec3 n,v;varying vec2 q;void main(){q=position.xy;vec4 p=modelMatrix*vec4(position,1.);n=normalize(mat3(modelMatrix)*normalize(vec3(position.xy*.10,1.)));v=normalize(p.xyz-cameraPosition);gl_Position=projectionMatrix*viewMatrix*p;}`,
+ fragmentShader:`uniform sampler2D e;uniform float f,sw,fw;varying vec3 n,v;varying vec2 q;void main(){vec3 r=reflect(normalize(v),normalize(n));vec3 c=texture2D(e,vec2(atan(r.x,r.z)*.15915+.5,acos(r.y)*.31831),3.2).rgb;float s=q.x*.8+q.y*.55-n.x*5.2;float b=exp(-pow(s*2.4,2.))*.5+exp(-pow((s-.62)*6.,2.))*.35;float z=dot(q,vec2(.88,.40))-sw;float fl_=exp(-z*z*9.)*.19+exp(-z*z*110.)*.62+exp(-pow((z+.30)*15.,2.))*.42+exp(-pow((z-.24)*26.,2.))*.28;gl_FragColor=vec4((c*.10+vec3(1.,.90,.68)*b*.17)*f+vec3(1.,.96,.86)*fl_*fw,1.);}`}),47);sheen.position.z=TH;
+mk(bevel(1),cf,48);
+const loop=mk(new THREE.TorusGeometry(.052,.015,10,40),cut(1),49);loop.position.set(0,.625,TH*.6);{const n=loop.geometry.attributes.position.count,a=new Float32Array(n*3).fill(1);loop.geometry.setAttribute('bar',new THREE.BufferAttribute(a,3));loop.geometry.setAttribute('smo',new THREE.BufferAttribute(new Float32Array(n*3),3))}
+// a star of light where the flash meets the cut edge
+const star=[0,1].map(i=>{const q=mk(quad,new THREE.ShaderMaterial({uniforms:{a:{value:0}},transparent:true,depthTest:false,depthWrite:false,side:2,blending:THREE.AdditiveBlending,vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float a;void main(){vec2 p=abs(u);float r=length(u);float k=exp(-p.y*34.)*pow(max(0.,1.-p.x),3.)+exp(-p.x*34.)*pow(max(0.,1.-p.y),3.)+exp(-r*r*60.)*1.2+exp(-r*r*9.)*.16;gl_FragColor=vec4(vec3(1.,.95,.82)*k*a*smoothstep(1.,.7,r),1.);}'}),53,hang);q.position.z=.12;return q});
+const upper=O.filter(p=>p[1]>.1).map(p=>[p[0]*.955,p[1]*.955]),lower=O.filter(p=>p[1]<=.1).map(p=>[p[0]*.955,p[1]*.955]);
+// ---- satin ribbon: still at the top, turning with the heart at the bottom
+const RB=(z,o,dark)=>{const g=new THREE.PlaneGeometry(1,1,6,70);g.translate(0,.5,0);const m=new THREE.ShaderMaterial({uniforms:{hr:HR,yaw:{value:0},len:{value:4},f:{value:1},z:{value:z}},transparent:true,depthTest:false,depthWrite:false,side:2,
+ vertexShader:`uniform float yaw,len,z;varying vec2 q;varying float k;void main(){float a=yaw*pow(1.-position.y,1.6);float wd=mix(.052,.082,smoothstep(0.,.16,position.y));vec3 p=vec3(position.x*2.*wd,.625+position.y*len,z*(1.-position.y*.6)+.012*cos(position.x*3.14159*2.));p.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xz;q=vec2(position.x,position.y*len);k=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+ fragmentShader:`uniform float f,hr;varying vec2 q;varying float k;void main(){float w=sin((q.y*150.+abs(q.x)*26.))*.5+.5,w2=sin(q.x*78.)*.5+.5;float n=cos(k*1.3+q.x*1.1+sin(q.y*3.)*.18);vec3 c=mix(vec3(.50,.36,.17),vec3(.98,.88,.64),pow(abs(n),5.)*.62+.20*w*w2+.10);c*=1.-.35*smoothstep(.36,.5,abs(q.x));c*=mix(1.,.42,smoothstep(.3,2.6,q.y))*f*${dark};gl_FragColor=vec4(c*hr,smoothstep(0.,.5,hr));}`});const q=mk(g,m,o,hang);return q};
+const rb=RB(-.05,39,'.55'),rf=RB(.075,50,'1.'),shadowMesh=add(new THREE.MeshBasicMaterial({map:null,transparent:true,depthTest:false,depthWrite:false,opacity:.62}),20);
+shadowMesh.material.map=soft(O,86,36,true);
+
+// ---- the glow that becomes the heart
+const GL={m:{value:soft(O,66,34)},a:{value:0},k:{value:0},z:{value:.1}},glow=mk(quad,new THREE.ShaderMaterial({uniforms:GL,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec2 u;uniform sampler2D m;uniform float a,k,z;void main(){vec2 p=(u-.5)*4.4;float r=length(p)/(2.2*z),d=max(0.,1.-r);float o=pow(d,3.2)*.62+exp(-r*r*70.)*.95;vec2 q=abs(p);float h=texture2D(m,.5+p*.2695).a*smoothstep(1.8,1.45,max(q.x,q.y)),e=h*(1.-h)*4.;float s=e*.20+h*.46+pow(max(0.,1.-length(p*vec2(1.,.95))/2.1),2.6)*.62;float v=mix(o,s,k)*a;gl_FragColor=vec4(mix(vec3(1.,.70,.30),vec3(1.,.95,.80),clamp(v*.9,0.,1.))*v,1.);}`}),54,hang);glow.scale.set(4.4,4.4,1);
+// ---- layout in screen pixels
+let W,H,S,CYh,CZ,DW,portrait;const Pz=-260;let ks=1;
+const SLP=[[.20,.115,.36,-4],[.83,.15,.34,3.5],[.075,.315,.29,3],[.94,.345,.30,-3.5],[.085,.482,.26,-3],[.925,.49,.26,3.5]],SLL=[[.095,.235,.325,-3],[.270,.205,.27,2.5],[.140,.560,.300,2],[.314,.398,.220,-3],[.905,.235,.325,3.5],[.730,.205,.27,-2],[.860,.555,.300,-2.5],[.686,.398,.220,3]];
+function size(){
+ res();W=cv.clientWidth;H=cv.clientHeight;gl.setSize(W,H,false);cam.aspect=W/H;CZ=H/2/Math.tan(13*Math.PI/180);cam.position.set(0,0,CZ);cam.near=CZ*.2;cam.far=CZ*4;cam.updateProjectionMatrix();ks=(CZ-Pz)/CZ;portrait=W/H<.95;U.R.value.set(W,H);
+ S=portrait?Math.min(W*.40,H*.205):H*.240;const top=H*(portrait?.125:.036),cy=top+S*.94;CYh=H/2-cy;piv.position.set(0,H/2+H*.25,0);hang.position.y=CYh-piv.position.y;hang.scale.setScalar(S);const len=(H/2+H*.05-CYh)/S;rb.material.uniforms.len.value=rf.material.uniforms.len.value=len;
+ sayAt(cy+S*.965+H*(portrait?.012:.010));
+ wall.scale.set(W,H,1);wall.position.z=0;
+ for(const s of slots){sc.remove(s.p,s.s);s.p.material.dispose();s.s.material.dispose()}slots.length=0;
+ const L=portrait?SLP:SLL,base=portrait?W:H;L.forEach((l,i)=>{const um={m:{value:null},s:{value:new V2(1,1)},a:{value:0}},us={s:{value:new V2(1,1)},a:{value:0},b:{value:base*.03}};slots.push({l,i,w:l[2]*base,um,us,s:add(mat(SHF,us),4+i*2),p:add(mat(PRF,um),5+i*2),n:-1,ph:-1})});
+ used=0;for(const s of slots)s.n=-1;
+ cans.forEach((c,i)=>{const[x,w]=(portrait?CP:CL)[i],hw=w*(portrait?W*1.55:W),h0=H0[i]*H*(portrait?.72:1),yb=H*(portrait?.030:.052);c.w=hw*2;c.x=x*W;c.H=h0;c.Y=yb;c.hw.value=hw;c.h0.value=h0;c.yb.value=yb;const zx=hw*4.6,zy=yb+h0+hw*1.4;c.z.value.set(zx,zy);c.b.scale.set(zx,zy,1);c.b.position.set(c.x-W/2,zy/2-H/2,0);c.fh=hw*3.5;c.m.scale.set(hw*7,H*.42,1)});
+ for(const b of bok){const r=b.s*Math.max(W*.9,H);b.m.scale.set(r,r,1);b.m.position.set((b.x-.5)*W,(b.y-.5)*H,0)}
+}
+let used=0;const CYC=17,IN=3.2,HOLD=9.2,OUT=3.2;
+// ---- touch: the heart can be turned, and settles back by itself
+let B=0,tw=null,next=18,vel=0,drag=null,face_=0,om=0,pA=0,stir=0,pass_=false;
+const turn=(n,d,out)=>tw={a:B,b:n*Math.PI,t:0,d,out};
+cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,m:0,l:e.clientX,t:performance.now()};tw=null;vel=0;cv.style.cursor='grabbing'};
+addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.l,n=performance.now();drag.l=e.clientX;drag.m+=Math.abs(d);B+=d*.0085;vel=mix(vel,d*.0085/Math.max(.008,(n-drag.t)/1000),.4);drag.t=n});
+const up=e=>{if(!drag)return;const tap=drag.m<6&&Math.abs(e.clientY-drag.y)<8;drag=null;cv.style.cursor='grab';{const n=Math.round((B+vel*.28)/Math.PI);turn(n,Math.min(5.6,2.2+Math.abs(n*Math.PI-B)*1.1),true)}if(!tap||e.type==='pointercancel'||e.target!==cv)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(Math.hypot(x-W/2,y-(H/2-CYh))<S*.8)return;for(let i=slots.length;i--;){const s=slots[i];if(s.um.a.value>.35&&Math.abs(x-s.x)<s.um.s.value.x/2&&Math.abs(y-s.y)<s.um.s.value.y/2)return open_(s.n)}};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+const full=$('full'),pic=full.querySelector('img'),open_=n=>{pic.src=`img/${PH[n][0]}.jpg`;pic.alt=PH[n][2];full.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>full.classList.add('in')))},shut=()=>{full.classList.remove('in');setTimeout(()=>full.open&&full.close(),850)};
+full.onclick=e=>{if(e.target!==pic)shut()};full.oncancel=e=>{e.preventDefault();shut()};
+
+function resetShow(){if(!calm)wipe(W1);wipe(W2);B=0;tw=null;face_=0;PU.m.value=pics[0];next=RO.photos+3;used=0;for(const s of slots){s.ph=-1;s.um.a.value=0}qi=-2}
+let T=0,last=0,seen=true,slow=0,cnt=0;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>location.reload(),1500)});new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+function frame(now){
+ requestAnimationFrame(frame);const real=(now-last)/1000,dt=Math.min(.05,real);last=now;if(!seen)return;if(playing){tick(real);if(P>RO.all+2.5)begin()}if(real<.5&&!document.hidden){slow+=real;if(++cnt===120){if(slow/120>.034&&sharp>.5){sharp*=.82;res();gl.setSize(W,H,false)}slow=cnt=0}}T+=dt;const t=T;U.t.value=calm?0:t%3000;
+ // flames
+ const lit=cans.map((c,i)=>{const x=P-RO.lit[i],q=P-RO.out[i];if(x<=0||q>=0)return 0;let y=ss(0,1.5,x)*(1+.30*Math.exp(-x*1.5)*Math.sin(x*7))*(.50+.50*ss(.6,7.5,x));
+  if(q>-8&&!calm){const g=(q+8)/8;y*=1-.42*g*g;y*=1-g*(.28+.28*Math.sin(P*13.1+i)*Math.sin(P*5.3+i*2));if(q>-2.2)y*=q<-1.35?mix(1,.16,ss(-2.2,-1.5,q)):q<-.75?mix(.16,1.25,ss(-1.35,-.95,q)):1.25*(1-ss(-.75,-.02,q))}return Math.max(0,y)});
+ U.am.value=Math.min(1,Math.pow(.23*lit[0]+.24*lit[1]+.18*lit[2]+.18*lit[3]+.17*lit[4],.62));const am=U.am.value,lw=[.62*lit[0]+.24*lit[3]+.16*lit[4],1.04*lit[1],.9*lit[2]];
+ let F=0,lx=0;cans.forEach((c,i)=>{const s=flick(t,i),l=sway(t,i)*(P>RO.out[i]-8?1.7:1),on=lit[i],g=Math.sqrt(Math.min(1.15,on)),bu=Math.min(1,Math.max(0,(P-RO.lit[i])/(RO.out[i]-RO.lit[i]))),ht=mix(c.H,STUB*H*(portrait?.72:1),bu),hw=c.hw.value,top=c.Y+ht,age=P-RO.out[i];
+  c.ht.value=ht;c.br.value=Math.pow(bu,.7);c.o.value=Math.min(1.1,on);c.s.value=s*Math.min(1,on*1.5);c.ln.value=l;c.em.value=age>0?Math.exp(-age*.75)*(.8+.2*Math.sin(P*9)):0;
+  const fy=top+hw*.16-H/2;c.f.scale.set(hw*2.1*g,c.fh*(.9+.12*s)*g,1);c.f.position.set(c.x-W/2,fy+c.fh*g*.5,0);c.h.scale.setScalar(hw*15*(.35+.65*Math.min(1,on)));c.h.position.set(c.x-W/2,fy+c.fh*.35,0);c.f.visible=c.h.visible=on>.004;
+  c.m.visible=age>0&&age<11;if(c.m.visible){c.sm.age.value=age;c.sm.a.value=ss(0,.5,age)*(1-ss(5,10.5,age))*(i===1?1.25:1);c.m.position.set(c.x-W/2,top+hw*.34-H/2+H*.21,0)}
+  if(i<3){U.fl.value[i].set(c.x+l*hw*2.4,top+hw*1.3+c.fh*.3*s,s*lw[i]*(i===2?.6:1));lx+=l/3}F+=s/5});
+ const f=mix(1,F,.9);
+ // heart: a slow pendulum and twist; now and then it turns right over, and each side holds another picture
+ const m=calm?0:1;if(tw&&!drag){tw.t+=playing?Math.min(.25,real):dt;const k=Math.min(1,tw.t/tw.d),e=tw.out?1-Math.pow(1-k,3):k*k*k*(k*(k*6-15)+10);B=mix(tw.a,tw.b,e);if(k===1){tw=null;next=P+9.5}}else if(!drag&&P>next&&P<RO.end-9.5&&!full.open){if(calm){B+=Math.PI;next=P+12}else turn(Math.round(B/Math.PI)+1,8.8)}
+ const A=B+m*(.34*Math.sin(t*.23)+.12*Math.sin(t*.485+1.2)),side=Math.round(A/Math.PI),yaw=A-side*Math.PI;if(dt>0)om+=((A-pA)/dt-om)*(1-Math.exp(-dt*14));pA=A;if(calm)om=0;
+ if(side!==face_){face_=side;if(SM.T.value>2400)SM.T.value=60;PU.m.value=pics[((side%3)+3)%3]}
+ const turned=ss(.62,1.42,Math.abs(yaw));PU.dis.value=turned;
+ // the flash: crosses once as the face turns away, once as the new one arrives
+ const pq=yaw/(Math.PI/2)*(om<0?-1:1),q0=pq>0?pq/.78:(pq+.90)/.82,first=(P-(P>200?RO.swell+.8:RO.flash))/3.4,fw=first>0&&first<1?Math.sin(first*Math.PI)*.8:ss(.21,.50,Math.abs(om));FL.sw.value=first>0&&first<1?mix(-1.5,1.5,first):(om<0?-1:1)*mix(-1.35,1.35,q0);
+ HR.value=ss(RO.heart,RO.heart+5.4,P)*(1-ss(RO.swell+3.2,RO.swell+6.6,P));GL.a.value=ss(RO.glow,RO.glow+4.6,P)*(1-ss(RO.heart+2.1,RO.heart+6.6,P))*(1+.10*Math.sin(P*2.3));GL.a.value+=.36*ss(RO.swell+.6,RO.swell+3.6,P)*(1-ss(RO.swell+3.6,RO.swell+7,P));GL.k.value=ss(RO.heart-1.6,RO.heart+2.2,P);hang.scale.setScalar(S*(1+.10*ss(RO.swell-1,RO.swell+7,P)));GL.z.value=mix(.10,.80,ss(RO.glow,RO.heart+.6,P));glow.visible=GL.a.value>.002;FL.fw.value=fw*1.05;
+ if(fw>.6&&!pass_){pass_=true;const sh_=$('shine');sh_.classList.remove('go');void sh_.offsetWidth;if(W1.done&&P<RO.end)sh_.classList.add('go')}else if(fw<.05)pass_=false;
+ star.forEach((q,i)=>{let b=null,bd=9;for(const p of i?lower:upper){const d=Math.abs(p[0]*.88+p[1]*.4-FL.sw.value);if(d<bd){bd=d;b=p}}q.position.x=b[0]*Math.cos(yaw);q.position.y=b[1];const z=(i?.55:.85)*(.7+.3*fw);q.scale.set(z,z,1);q.rotation.z=.3+t*.2;q.material.uniforms.a.value=bd<.16?fw*(i?.6:1)*HR.value:0});
+ stir+=(Math.min(1.5,Math.abs(om))-stir)*(1-Math.exp(-dt*1.5));SM.T.value+=dt*(calm?.4:1+stir*.6);SM.st.value=stir;SM.f.value=f;
+ piv.rotation.z=m*(.016*Math.sin(t*.44)+.007*Math.sin(t*.715+.6));heart.rotation.set(m*(.055*Math.sin(t*.305+.4)),yaw,m*.012*Math.sin(t*.55));
+ for(const r of[rb,rf]){r.material.uniforms.yaw.value=yaw;r.material.uniforms.f.value=f}
+ for(const c of[cb,cf,loop.material]){c.uniforms.f.value=.72+.42*f;c.uniforms.L.value.set(lx*1.3+.25*Math.sin(t*.4),-.38,.92)}sheen.material.uniforms.f.value=f*1.15*HR.value;fill.material.opacity=.66*Math.min(1,HR.value*2);
+ const g=.90+.10*f;PU.c.value.set(g*1.03,g*.99,g*.93);const zm=1+m*.018*Math.sin(t*.27);por.scale.set(1.5*ZP*zm,1.36*ZP*zm,1);
+ cam.position.x=m*W*.006*Math.sin(t*.31);cam.lookAt(0,0,0);
+ // the heart's shadow leans away from the flames
+ const sx=-lx*S*1.1+Math.sin(piv.rotation.z)*H*.5;shadowMesh.scale.set(S*3.45*Math.max(.17,Math.cos(yaw)),S*3.45,1);shadowMesh.position.set(sx,CYh+S*(.34+.22*(f-1)*4),0);shadowMesh.material.opacity=(.60+.12*(1.6-f))*HR.value;
+ // prints come and go, never two of the same
+ const ord=slots.length>6?[0,5,3,6,1,4,2,7]:[0,3,1,4,2,5],gone=1-ss(RO.end-.8,RO.end+3.2,P);for(const s of slots){const c=(P-RO.photos-ord.indexOf(s.i)*CYC/slots.length)/CYC;if(!(c>=0)){s.um.a.value=s.us.a.value=0;s.p.visible=s.s.visible=false;continue}s.p.visible=s.s.visible=true;const k=Math.floor(c),a=(c-k)*CYC;if(s.ph!==k){s.ph=k;const on=slots.filter(o=>o!==s&&o.um.a.value>0).map(o=>o.n);const N_=PH.length;let n=used%N_,q=0;while(on.includes(n)&&q++<N_)n=++used%N_;used++;s.n=n;s.um.m.value=maps[n];const r=PH[n][1];const w_=s.w*(r>1.2?(!portrait&&s.l[1]>.5?.80:.92):1);s.um.s.value.set(w_*Math.sqrt(r/.8),w_*Math.sqrt(.8/r)/.8);s.us.s.value.copy(s.um.s.value)}
+  const o=ss(0,IN,a)*(1-ss(IN+HOLD,IN+HOLD+OUT,a))*gone,z=1+.05*a/CYC,sz=s.um.s.value,mg=sz.x*.53;let X=PH[s.n][1]>1.2?Math.max(mg,Math.min(W-mg,s.l[0]*W)):s.l[0]*W;const low=!portrait&&s.l[1]>.5,sd=s.l[0]>.5?1:-1,Y=(s.l[1]-(low&&PH[s.n][1]>1.2?.062:0))*H-a*.35*m;if(low){const nx=W/2+sd*(.497*H+sz.x*.54);X=sd>0?Math.min(W-sz.x*.5,Math.max(X,nx)):Math.max(sz.x*.5,Math.min(X,nx))}s.x=X;s.y=Y;s.um.a.value=o*.96;s.us.a.value=o*.78;
+  s.p.scale.set(sz.x*z,sz.y*z,1);s.p.position.set(X-W/2,H/2-Y,0);s.p.rotation.z=s.l[3]*Math.PI/180+m*.006*Math.sin(t*.5+s.i);
+  let ax=0,ay=0;for(let j=0;j<3;j++){const l=U.fl.value[j],d=[X-l.x,(H-Y)-l.y],r=Math.hypot(...d);ax+=d[0]/r*l.z;ay+=d[1]/r*l.z}const b=s.us.b.value,rr=s.w*.072;s.s.scale.set((sz.x+4*b)*z,(sz.y+4*b)*z,1);s.s.position.set(X-W/2+ax*rr-lx*s.w*.26,H/2-Y+ay*rr*(1+(f-1)*2.4),0);s.s.rotation.z=s.p.rotation.z}
+ for(const b of bok)b.m.material.uniforms.a.value=b.k*am*(.72+.28*Math.sin(m*t*.55+b.p));
+ if(P>274&&P<RO.all+2&&playing){write(dt,f);say();return}gl.setRenderTarget(rt);gl.render(ssc,scam);gl.setRenderTarget(null);gl.render(sc,cam);write(dt,f);say();
+}
+addEventListener('resize',size);size();T=IN+1.2;requestAnimationFrame(n=>{last=n;frame(n);cv.classList.add('on')});
+}
+}
+</script>
+</body>
+</html>
