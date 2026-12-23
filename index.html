@@ -340,7 +340,7 @@ function frame(now){
   if(i<3){U.fl.value[i].set(c.x+l*hw*2.4,top+hw*1.3+c.fh*.3*s,s*lw[i]*(i===2?.6:1));lx+=l/3}F+=s/5});
  const f=mix(1,F,.9);
  // heart: a slow pendulum and twist; now and then it turns right over, and each side holds another picture
- if(wq&&!drag&&!tw){const st=calm?wq:wq*(1-Math.exp(-dt*10));B+=st;wq-=st;next=Math.max(next,P+9.5)}
+ if(wq&&!drag&&!tw){const st=calm?wq:wq*(1-Math.exp(-(playing?Math.min(.25,real):dt)*10));B+=st;wq-=st;next=Math.max(next,P+9.5)}
  if(wT&&!drag&&!tw&&now-wT>320&&Math.abs(wq)<.03){const n=Math.round((B+wq)/Math.PI);wq=0;wT=0;turn(n,Math.min(4,1.5+Math.abs(n*Math.PI-B)*1.2),false)}
  const m=calm?0:1;if(tw&&!drag){tw.t+=playing?Math.min(.25,real):dt;const k=Math.min(1,tw.t/tw.d),e=tw.out?1-Math.pow(1-k,3):k*k*k*(k*(k*6-15)+10);B=mix(tw.a,tw.b,e);if(k===1){tw=null;next=P+9.5}}else if(!drag&&P>next&&P<RO.end-9.5&&!full.open){if(calm){B+=Math.PI;next=P+12}else turn(Math.round(B/Math.PI)+1,8.8)}
  const A=B+m*(.34*Math.sin(t*.23)+.12*Math.sin(t*.485+1.2)),side=Math.round(A/Math.PI),yaw=A-side*Math.PI;if(dt>0)om+=((A-pA)/dt-om)*(1-Math.exp(-dt*14));pA=A;if(calm)om=0;
