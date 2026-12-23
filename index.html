@@ -312,15 +312,20 @@ let used=0;const CYC=17,IN=3.2,HOLD=9.2,OUT=3.2;
 // ---- touch: the heart can be turned, and settles back by itself
 let B=0,tw=null,next=18,vel=0,drag=null,face_=0,om=0,pA=0,stir=0,pass_=false;
 const turn=(n,d,out)=>tw={a:B,b:n*Math.PI,t:0,d,out};
-cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,m:0,l:e.clientX,t:performance.now()};tw=null;vel=0;cv.style.cursor='grabbing'};
+cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,m:0,l:e.clientX,t:performance.now()};tw=null;vel=0;wq=0;wT=0;cv.style.cursor='grabbing'};
 addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.l,n=performance.now();drag.l=e.clientX;drag.m+=Math.abs(d);B+=d*.0085;vel=mix(vel,d*.0085/Math.max(.008,(n-drag.t)/1000),.4);drag.t=n});
 const up=e=>{if(!drag)return;const tap=drag.m<6&&Math.abs(e.clientY-drag.y)<8;drag=null;cv.style.cursor='grab';{const n=Math.round((B+vel*.28)/Math.PI);turn(n,Math.min(5.6,2.2+Math.abs(n*Math.PI-B)*1.1),true)}if(!tap||e.type==='pointercancel'||e.target!==cv)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  if(Math.hypot(x-W/2,y-(H/2-CYh))<S*.8)return;for(let i=slots.length;i--;){const s=slots[i];if(s.um.a.value>.35&&Math.abs(x-s.x)<s.um.s.value.x/2&&Math.abs(y-s.y)<s.um.s.value.y/2)return open_(s.n)}};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
+// the wheel turns the heart while the pointer is over it; when the wheel rests, the heart glides to its nearest face
+let wq=0,wT=0;
+const onHeart=(x,y)=>{const px=(x-W/2)/S,py=(H/2-CYh-y)/S;let c=false;for(let i=0,j=N-1;i<N;j=i++){const a=O[i],b=O[j];if((a[1]>py)!==(b[1]>py)&&px<(b[0]-a[0])*(py-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+cv.addEventListener('wheel',e=>{const r=cv.getBoundingClientRect();if(drag||full.open||HR.value<.5||!onHeart(e.clientX-r.left,e.clientY-r.top))return;e.preventDefault();
+ const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?H:1);if(!d)return;tw=null;wq+=Math.max(-260,Math.min(260,d))*.0085;wT=performance.now()},{passive:false});
 const full=$('full'),pic=full.querySelector('img'),open_=n=>{pic.src=`img/${PH[n][0]}.jpg`;pic.alt=PH[n][2];full.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>full.classList.add('in')))},shut=()=>{full.classList.remove('in');setTimeout(()=>full.open&&full.close(),850)};
 full.onclick=e=>{if(e.target!==pic)shut()};full.oncancel=e=>{e.preventDefault();shut()};
 
-function resetShow(){if(!calm)wipe(W1);wipe(W2);B=0;tw=null;face_=0;PU.m.value=pics[0];next=RO.photos+3;used=0;for(const s of slots){s.ph=-1;s.um.a.value=0}qi=-2}
+function resetShow(){if(!calm)wipe(W1);wipe(W2);B=0;tw=null;wq=0;wT=0;face_=0;PU.m.value=pics[0];next=RO.photos+3;used=0;for(const s of slots){s.ph=-1;s.um.a.value=0}qi=-2}
 let T=0,last=0,seen=true,slow=0,cnt=0;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>location.reload(),1500)});new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
 function frame(now){
  requestAnimationFrame(frame);const real=(now-last)/1000,dt=Math.min(.05,real);last=now;if(!seen)return;if(playing){tick(real);if(P>RO.all+2.5)begin()}if(real<.5&&!document.hidden){slow+=real;if(++cnt===120){if(slow/120>.034&&sharp>.5){sharp*=.82;res();gl.setSize(W,H,false)}slow=cnt=0}}T+=dt;const t=T;U.t.value=calm?0:t%3000;
@@ -335,6 +340,8 @@ function frame(now){
   if(i<3){U.fl.value[i].set(c.x+l*hw*2.4,top+hw*1.3+c.fh*.3*s,s*lw[i]*(i===2?.6:1));lx+=l/3}F+=s/5});
  const f=mix(1,F,.9);
  // heart: a slow pendulum and twist; now and then it turns right over, and each side holds another picture
+ if(wq&&!drag&&!tw){const st=calm?wq:wq*(1-Math.exp(-dt*10));B+=st;wq-=st;next=Math.max(next,P+9.5)}
+ if(wT&&!drag&&!tw&&now-wT>320&&Math.abs(wq)<.03){const n=Math.round((B+wq)/Math.PI);wq=0;wT=0;turn(n,Math.min(4,1.5+Math.abs(n*Math.PI-B)*1.2),false)}
  const m=calm?0:1;if(tw&&!drag){tw.t+=playing?Math.min(.25,real):dt;const k=Math.min(1,tw.t/tw.d),e=tw.out?1-Math.pow(1-k,3):k*k*k*(k*(k*6-15)+10);B=mix(tw.a,tw.b,e);if(k===1){tw=null;next=P+9.5}}else if(!drag&&P>next&&P<RO.end-9.5&&!full.open){if(calm){B+=Math.PI;next=P+12}else turn(Math.round(B/Math.PI)+1,8.8)}
  const A=B+m*(.34*Math.sin(t*.23)+.12*Math.sin(t*.485+1.2)),side=Math.round(A/Math.PI),yaw=A-side*Math.PI;if(dt>0)om+=((A-pA)/dt-om)*(1-Math.exp(-dt*14));pA=A;if(calm)om=0;
  if(side!==face_){face_=side;if(SM.T.value>2400)SM.T.value=60;PU.m.value=pics[((side%3)+3)%3]}
