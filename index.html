@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bess De Guzman</title>
-<meta name="claude:search" content="A candlelit memorial page. A cut crystal heart hangs from a ribbon with a smiling portrait inside living smoke; it flips over to show three pictures in turn as light flashes across it, and the words below are handwritten stroke by stroke. Behind it, photographs appear and fade on a wall lit by flickering candles, with moving shadows. Drag to turn the heart, tap a photograph to see it larger. It opens in darkness with piano music, candles are lit one by one, a glow becomes the heart, the details are written, then photographs and yearbook messages appear in turn while the candles burn down and go out one by one; a farewell is written on the dark screen and it begins again. Also an in memoriam, tribute or remembrance ornament.">
+<meta name="claude:search" content="A candlelit memorial page. A cut crystal heart hangs from a ribbon with a smiling portrait inside living smoke; it flips over to show three pictures in turn as light flashes across it, and the words below are handwritten stroke by stroke. Behind it, photographs appear and fade on a wall lit by flickering candles, with moving shadows. Drag to turn the heart, tap a photograph to see it larger. It opens in darkness with piano music, candles are lit one by one, a glow becomes the heart, the details are written, then photographs and yearbook messages appear in turn while the candles burn down; at the end the photographs fade, the heart comes to the middle of the room and Bess’s own yearbook line is handwritten beneath it, the last candle goes out, a farewell is written on the dark screen and it begins again. A small button lets visitors send their own photographs to the batch’s album. Also an in memoriam, tribute or remembrance ornament.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -34,11 +34,12 @@ body{background:var(--g);color:var(--ink);font:18px/1.5 Gar,"EB Garamond",Garamo
 #shine{opacity:0;-webkit-mask:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 130% 0/320% 100% no-repeat;mask:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 130% 0/320% 100% no-repeat}
 #shine.go{animation:pass 4.2s ease-in-out}
 @keyframes pass{0%{opacity:1;-webkit-mask-position:130% 0;mask-position:130% 0}100%{opacity:1;-webkit-mask-position:-30% 0;mask-position:-30% 0}}
-#bye{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#bye,#rk{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#by{position:absolute;left:0;right:0;text-align:center;opacity:0;pointer-events:none;color:#f0d9ad;font-size:clamp(16px,3.05svh,33px);letter-spacing:.05em;line-height:1.2}
 .nib{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:radial-gradient(closest-side,#fffbe9 0 9%,rgba(255,214,130,.62) 24%,rgba(255,180,80,0));opacity:0;transition:opacity .7s;will-change:transform}
 </style>
 <header id="top">
-  <canvas id="gl" role="img" aria-label="Candles burning down beside a crystal heart hanging from a ribbon, with a portrait of Bess smiling. The heart turns over now and then to show another picture of her. Photographs appear and fade on the candlelit wall behind it."></canvas>
+  <canvas id="gl" role="img" aria-label="Candles burning down beside a crystal heart hanging from a ribbon, with a portrait of Bess smiling. The heart turns over now and then to show another picture of her. Photographs appear and fade on the candlelit wall behind it. At the end the heart comes to the middle of the room and her own words are written beneath it."></canvas>
   <div id="say">
     <div class="hid"><p>In Our Hearts</p><h1>Aubrey Philamer “Bess” Tomas De Guzman</h1><p>July 14, 1990 – December 21, 2026</p><p>Solano, Nueva Vizcaya</p><p>PSHS-CVC 2003–2007</p></div>
     <canvas id="ink" aria-hidden="true"></canvas><canvas id="shine" aria-hidden="true"></canvas><i id="nib" class="nib" aria-hidden="true"></i>
@@ -56,14 +57,15 @@ body{background:var(--g);color:var(--ink);font:18px/1.5 Gar,"EB Garamond",Garamo
   #lines b{font:600 1.32em/1 Cin,Georgia,serif;color:#ffe09a}
   #lines .bay{font:4.4svh/1.2 Bay;color:#ffe3ad}
   @media (max-aspect-ratio:95/100){#lines{width:92vw;height:26svh;bottom:1svh}#seal{height:82%}#lines footer{font-size:clamp(15px,1.95svh,20px)}}
-  #tools{position:absolute;right:18px;bottom:18px;display:flex;gap:10px;transition:opacity .8s}
+  #tools{position:absolute;right:18px;bottom:18px;max-width:calc(100% - 36px);display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;gap:10px;transition:opacity .8s}
   #tools button,#go{min-height:44px;padding:0 18px;border:1px solid #8d7148;border-radius:22px;background:#1b0f07;color:var(--ink);font:17px Gar,Georgia,serif;cursor:pointer}
-  #go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:58px;padding:0 32px;border-radius:29px;font-size:22px;color:#ffe9bd;transition:opacity 1.2s,visibility 0s 1.2s}
+  #go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;min-height:58px;padding:0 32px;border-radius:29px;font-size:22px;color:#ffe9bd;transition:opacity 1.2s,visibility 0s 1.2s}
   .playing #go{opacity:0;visibility:hidden}
   #tools button:focus-visible,#go:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   .playing.idle #tools{opacity:0;pointer-events:none}.playing.idle,.playing.idle #gl{cursor:none}
   .fs #tools{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s,visibility 0s .8s}
   @media (display-mode:fullscreen){#tools{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s,visibility 0s .8s}}
+  @media (max-width:480px){#tools{right:12px;bottom:12px;max-width:calc(100% - 24px);gap:8px}#tools button{padding:0 13px;font-size:15.5px}}
   </style>
   <div id="lines">
     <img id="seal" src="pshs-logo-gold.png" alt="Philippine Science High School logo">
@@ -77,9 +79,10 @@ body{background:var(--g);color:var(--ink);font:18px/1.5 Gar,"EB Garamond",Garamo
     <blockquote><p>Si bes ang buong Encantadia</p><footer>Vincent, ’07 Yearbook</footer></blockquote>
     <blockquote><p>A multi-talented girl that is rather bit shy to show off her talents, she can sing, dance, act and write poems. A good actress with a beautiful voice. She also let the crowd burst into tears when she cried onstage- a very proof in her acting. Trustworthy, caring, forgiving and fun to be with. She knows her limitations. She’s a friend that will stay with you forever!</p><footer>Billy, ’07 Yearbook</footer></blockquote>
     <blockquote><p><b>A</b>n amazing <b>U</b>nique individual with <b>B</b>eautiful <b>R</b>are and <b>E</b>ndangered traits. <b>Y</b>es, that’s Bess!</p><footer>Racquel, ’07 Yearbook</footer></blockquote>
-    <blockquote><p>“Rock on, Batch ’07!”</p><footer>Bess, ’07 Yearbook</footer></blockquote>
   </div>
-  <div id="tools"><button id="mute">Sound off</button><button id="big">Full screen</button></div>
+  <div id="tools"><button id="upl">Upload photos</button><button id="mute">Sound off</button><button id="big">Full screen</button></div>
+  <canvas id="rk" aria-hidden="true"></canvas><i id="nib3" class="nib" aria-hidden="true"></i><p id="by" aria-hidden="true">Bess, ’07 Yearbook</p>
+  <p class="hid">“Rock on, Batch ’07!” Bess, ’07 Yearbook</p>
   <canvas id="bye" aria-hidden="true"></canvas><i id="nib2" class="nib" aria-hidden="true"></i>
   <p class="hid">Paalam, Besang. Mahal ka namin.. PSHS-CVC Batch 2007</p>
   <button id="go">Light the candles</button>
@@ -96,26 +99,65 @@ dialog button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </style>
 <dialog id="full"><img alt=""><button>Close</button></dialog>
 
+<style>
+#share{width:min(92vw,470px);color:var(--ink)}
+#share .card{max-height:88vh;max-height:88svh;overflow:auto;padding:26px 24px 22px;border:1px solid #8d7148;border-radius:18px;background:#1b0f07;box-shadow:0 18px 60px rgba(0,0,0,.6)}
+#share h2{padding:0 26px;font:600 21px/1.25 Cin,Georgia,serif;letter-spacing:.04em;color:#ffe9bd;text-align:center;text-wrap:balance;outline:0}
+#share #shY{position:absolute;top:8px;right:8px;margin:0;width:44px;min-height:44px;padding:0;border:0;border-radius:22px;background:none;color:var(--soft);font-size:28px;line-height:1}
+#share p{margin-top:10px;font-size:17px;line-height:1.42;color:var(--soft);text-align:center;text-wrap:pretty}
+#share label{display:block;margin-top:18px;font-size:16px;color:var(--soft)}
+#share #who{display:block;width:100%;margin-top:6px;min-height:46px;padding:0 14px;border:1px solid #6f5837;border-radius:12px;background:#120a05;color:var(--ink);font:18px Gar,Georgia,serif}
+#share #who:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#share #pick{width:100%;margin-top:16px;min-height:50px;border-color:#c9a467;background:#3a2410;color:#ffe9bd;font-size:19px}
+#share #sum{min-height:1.42em;font-size:16.5px;color:#ffe09a}
+#share ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+#share li{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;padding:7px 10px 7px 7px;border:1px solid #4d3a22;border-radius:12px;background:#140b06}
+#share li img,#share li .ph{display:block;width:46px;height:46px;max-width:none;max-height:none;border-radius:8px;object-fit:cover;background:#2a1a0c}
+#share li b{display:block;font-weight:400;font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#share li small{display:block;font-size:14.5px;line-height:1.3;color:#ffb39a}
+#share li i{display:block;height:4px;margin-top:7px;border-radius:2px;background:#3a2913;overflow:hidden}
+#share li u{display:block;height:100%;width:0;background:#e9b864;transition:width .35s ease}
+#share li span{font-size:15.5px;color:var(--soft);white-space:nowrap}
+#share li.done span{color:#bfe3a1}#share li.fail span{color:#ffb39a}
+#share li button{margin:0;min-height:38px;padding:0 13px;border-radius:19px;font-size:15.5px}
+</style>
+<dialog id="share" aria-labelledby="shT"><button type="button" id="shY" aria-label="Close">×</button><div class="card">
+  <h2 id="shT" tabindex="-1" autofocus>Share your photos of Bess</h2>
+  <p>They are saved to the batch’s shared album on Google Drive. New photos are added to this page by hand, so they will not appear here right away.</p>
+  <label for="who">Your name (optional)</label><input id="who" type="text" maxlength="60" autocomplete="name">
+  <button type="button" id="pick">Choose photos</button><input id="files" type="file" accept="image/*" multiple hidden>
+  <p id="sum" role="status" aria-live="polite"></p>
+  <ul id="list"></ul>
+  <button type="button" id="shX">Close</button>
+</div></dialog>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,V2=THREE.Vector2,V3=THREE.Vector3;
-const PH=[['dress',.8,'Bess in a maroon dress'],['reunion',1.5,'Bess with her batchmates at the school’s 30th anniversary'],['trio',1,'Bess with two friends'],['summit',.8,'Bess on a summit above the clouds'],['table1',1.5,'Bess and friends around a table at the anniversary'],['denim',.8,'Bess in a denim jacket'],['road',.8,'Friends gathered around Bess on the road'],['night',1.5,'Bess with batchmates at an evening get-together'],['bw',.8,'Bess in black and white'],['lunch',1.25,'Bess at a table with three friends'],['lilac',.8,'Bess in a lilac top'],['table2',1.5,'Bess resting her cheek on her hand, with friends'],['vote',1,'Bess and friends under her banner'],['duo',.8,'Bess and a friend'],['black',1,'Bess with hoop earrings'],['street',.8,'Bess and friends out on the street']];
+const PH=[['dress',.8,'Bess in a maroon dress'],['d08',1.333,'Bess and classmates with their graduation gowns at school'],['d17',1.501,'Bess and friends in yellow shirts, smiling'],['d20',.75,'Bess in a floral dress under the trees'],['d04',.749,'Bess and friends cheering in their graduation sashes'],['d19',1.333,'Bess and friends squeezed together in a hallway'],['reunion',1.5,'Bess with her batchmates at the school’s 30th anniversary'],['d64',.751,'Bess pinching her nose as a joke'],['d37',1.333,'Bess and friends studying at a table'],['d36',1.333,'Bess and two friends playing a hand game'],['d81',1.333,'Bess looking back beside a car at night'],['d54',1.333,'Bess and a friend by a window'],['trio',1,'Bess with two friends'],['d66',1.333,'Bess and two friends making faces'],['d38',1.333,'Bess blindfolded in a parking-lot game'],['d68',1.333,'Bess and a friend at the college podium'],['d50',1,'Bess looking up at the camera'],['d27',1.333,'Bess and friends flashing peace signs under a shed'],['summit',.8,'Bess on a summit above the clouds'],['d82',.854,'Bess standing by a road at night'],['d73',1.333,'Bess and friends posing along a wall'],['d55',1.333,'Bess and friends in a corridor, arms raised'],['d34',.75,'Bess scrunching her face in a laugh'],['d30',1.333,'Bess and friends standing together in a bright lobby'],['table1',1.5,'Bess and friends around a table at the anniversary'],['d75',1.333,'Bess working on a poster on the floor'],['d58',.786,'Bess and a friend holding up their order numbers'],['d46',1.333,'Bess with two friends on campus'],['d52',.813,'Bess and friends piled around a classroom desk'],['d63',1.333,'Bess and friends jumping at night'],['denim',.8,'Bess in a denim jacket'],['d67',1.333,'Bess raising her arm in a corridor'],['d00',1.5,'Bess and a friend taking a selfie beside the cars'],['d13',1.333,'Bess and friends posing around the NCPAG letters at night'],['d12',1.333,'Bess and friends with palms together at the lantern parade'],['d40',.75,'Bess copying the shouting face on a poster'],['road',.8,'Friends gathered around Bess on the road'],['d02',1,'Bess and friends around a restaurant table'],['d53',.75,'Bess and friends posing on a street at night'],['d11',1.5,'Bess and friends eating ice cream on a shaded road'],['d45',1.333,'Bess hiding her smile behind a wallet in a jeepney'],['d22',1.333,'Bess and friends sitting on a curb'],['night',1.5,'Bess with batchmates at an evening get-together'],['d72',1.333,'Bess making a face in the office'],['d41',1.333,'Bess and friends with a guest on the stairs'],['d32',.75,'Bess and friends crowding into a selfie'],['d28',1.333,'Bess and friends jumping on the NCPAG stage'],['d07',1.333,'Bess and friends in white shirts at night'],['bw',.8,'Bess in black and white'],['d49',.751,'Bess drinking from a water fountain'],['d79',1.333,'Bess leaning into the frame with friends at night'],['d69',1.333,'Bess and three friends hugging by a whiteboard'],['d77',.749,'Bess sticking her tongue out over her shoulder'],['d14',1.333,'Bess and friends at the friendship garden fountain'],['lunch',1.25,'Bess at a table with three friends'],['d60',1.333,'Bess and friends at a videoke table'],['d57',1.333,'Bess and friends sharing a takeout lunch'],['d51',1.333,'Bess and friends in a night crowd'],['d78',.749,'Bess planking on a bench behind a friend'],['d16',1.333,'Bess and friends goofing around on a street at night'],['lilac',.8,'Bess in a lilac top'],['d80',1.333,'Bess pointing dramatically in a classroom'],['d23',1.333,'Bess and friends on a campus road'],['d09',1.5,'Bess with friends at a courtroom wedding'],['d76',1.333,'Bess holding bread up like a smile'],['d24',1.333,'Bess and friends wearing red horn headbands'],['table2',1.5,'Bess resting her cheek on her hand, with friends'],['d43',1.333,'Bess and friends striking poses after an event'],['d21',1.333,'Bess and a friend under a tree'],['d05',1.333,'Bess with two friends on a night out'],['d62',1.333,'Bess laughing at lunch with friends'],['d25',1.333,'Bess sticking a notepad page on a friend’s forehead'],['vote',1,'Bess and friends under her banner'],['d42',.749,'Bess and a friend in a close selfie'],['d31',1.333,'Bess and friends with a guest at an evening event'],['d70',.75,'Bess and a friend at a café table'],['d59',1.333,'Bess and a guest in a hard hat, thumbs up'],['d44',1.333,'Bess and friends outside a pasalubong store'],['duo',.8,'Bess and a friend'],['d01',1.5,'Bess with friends and a baby on a bench at night'],['d33',1.333,'Bess laughing with a friend during a game'],['d15',1.333,'Bess and friends at an evening party, thumbs up'],['d61',1.333,'Bess and friends with star lanterns at the parade'],['d06',1.333,'Bess with friends outside a mall at night'],['black',1,'Bess with hoop earrings'],['d26',1.333,'Bess and friends making fierce faces in red horns'],['d74',1.333,'Bess flashing a peace sign behind a seated lady in a classroom'],['d18',1.497,'Bess and friends in headphones at a beach party'],['d47',1.333,'Bess and friends with candy sachets in a game'],['d39',1.332,'Bess and friends eating street food'],['street',.8,'Bess and friends out on the street'],['d03',1.5,'Bess laughing with four friends'],['d85',1.333,'Bess and friends on a boat among the islands'],['d48',.75,'Bess seated in front of the college seal'],['d83',1.332,'Bess and friends squeezed into a selfie'],['d71',.75,'Bess in a yellow cardigan, smiling'],['d29',.75,'Bess smiling with her chin on her hand']];
 // ---- the pen: every letter is an outline plus the path a pen takes through it
 const ink=$('ink'),shine=$('shine'),nib=$('nib'),INK='#fbf1dd',GOLD='#ffe9bd',TALL=[[36,31,GOLD,11],[23.5,66,INK,17],[23.5,95,INK,17],[20.5,132,INK,23],[19,158,INK,23],[19,184,INK,23]],WIDE=[[68,50,GOLD,11],[44,110,INK,17],[44,110,INK,17],[33,165,INK,23],[28.5,206,INK,23],[28.5,244,INK,23]];
 let pen=null,sayTop=0;
-const sheet=(cv,nib,glow)=>({cv,nib,glow,c:cv.getContext('2d'),seq:[],n:0,done:false}),W1=sheet(ink,nib),W2=sheet($('bye'),$('nib2'),1);
-fetch('pen.json').then(r=>r.json()).then(j=>{for(const k in j.g){const g=j.g[k];g.p=new Path2D(g[0]);g.s=g[1].map(a=>{const c=[0];for(let i=2;i<a.length;i+=2)c.push(c[c.length-1]+Math.hypot(a[i]-a[i-2],a[i+1]-a[i-1]));return{a,c,l:c[c.length-1]}});g.l=g.s.reduce((a,s)=>a+s.l,0)}pen=j;layPen()}).catch(()=>document.querySelector('#say .hid').classList.remove('hid'));
+const sheet=(cv,nib,glow)=>({cv,nib,glow,c:cv.getContext('2d'),seq:[],n:0,done:false}),W1=sheet(ink,nib),W2=sheet($('bye'),$('nib2'),1),W3=sheet($('rk'),$('nib3'),1),by=$('by'),END={z:1.36,cy:0};
+fetch('pen.json?v=2').then(r=>r.json()).then(j=>{for(const k in j.g){const g=j.g[k];g.p=new Path2D(g[0]);g.s=g[1].map(a=>{const c=[0];for(let i=2;i<a.length;i+=2)c.push(c[c.length-1]+Math.hypot(a[i]-a[i-2],a[i+1]-a[i-1]));return{a,c,l:c[c.length-1]}});g.l=g.s.reduce((a,s)=>a+s.l,0)}pen=j;layPen()}).catch(()=>{document.querySelector('#say .hid').classList.remove('hid');by.textContent='“Rock on, Batch ’07!” — Bess, ’07 Yearbook'});
 function sayAt(y){sayTop=y;$('say').style.top=y+'px';layPen()}
-function layPen(){if(!pen)return;const w=$('say').clientWidth,hh=$('top').clientHeight,tall=w/hh<.95,LOOK=tall?TALL:WIDE,k=tall?Math.min(1.42,w*.92/(23.5*pen.l[1][0]),hh/844):hh/1000,h=Math.round((tall?200:262)*k),nw=(pen.l[1][0]+.34+pen.l[2][0])*44*k,d=Math.min(devicePixelRatio||1,3);$('say').style.height=h+'px';
+function layPen(){const w=$('say').clientWidth,hh=$('top').clientHeight,tall=w/hh<.95,d=Math.min(devicePixelRatio||1,3);
+ // the ending: how large the heart grows, where it comes to rest, and where her own line is written beneath it
+ const S0=tall?Math.min(w*.40,hh*.205):hh*.240,S2=tall?Math.min(w*.47,hh*.27):hh*.326,RK=pen&&pen.r?(tall?[pen.r[1],pen.r[2]]:[pen.r[0]]):[[8.5,2048,[],-280,1563]],rfs=tall?Math.min(w*.86/Math.max(...RK.map(r=>r[0])),hh*.105):Math.min(hh*.118,w*.80/RK[0][0]),
+  cap=RK[0][4]/RK[0][1]*rfs,pitch=rfs*.98,tot=1.91*S2+rfs*.16+cap+(RK.length-1)*pitch+rfs*.56,top=Math.max(hh*.045,(hh*.882-tot)*.5),b0=top+1.91*S2+rfs*.16+cap;END.z=S2/S0;END.cy=top+.945*S2;by.style.top=(b0+(RK.length-1)*pitch+rfs*.25)+'px';
+ if(!pen){plan();return}
+ const LOOK=tall?TALL:WIDE,k=tall?Math.min(1.42,w*.92/(23.5*pen.l[1][0]),hh/844):hh/1000,h=Math.round((tall?200:262)*k),nw=(pen.l[1][0]+.34+pen.l[2][0])*44*k;$('say').style.height=h+'px';
  for(const c of[ink,shine]){c.width=w*d;c.height=h*d}W1.seq=[];let t=0;
  pen.l.forEach(([em,upm,row],i)=>{const[fs,y,col,sp]=LOOK[i],q=fs*k/upm,x0=tall||i>2||!i?(w-em*fs*k)/2:(w-nw)/2+(i>1?(pen.l[1][0]+.34)*fs*k:0),by=y*k;for(const[id,gx,gy]of row){const g=pen.g[id],T=Math.max(.035,g.l/upm/sp);W1.seq.push({i,g,q:q*d,x:(x0+gx*q)*d,y:(by-gy*q)*d,col,t,T});t+=T+.012}t+=.28});
  const sx=shine.getContext('2d');sx.shadowColor='rgba(255,214,130,.9)';sx.shadowBlur=9*d;for(const e of W1.seq){sx.setTransform(e.q,0,0,-e.q,e.x,e.y);sx.fillStyle='#fffdf4';sx.fill(e.g.p)}
  // the farewell: two lines in the bold script, then the batch, each written in its own stretch of the music
  const bc=$('bye'),BW=bc.clientWidth,BH=bc.clientHeight;bc.width=BW*d;bc.height=BH*d;W2.seq=[];const fz=tall?[BW*.88/pen.b[1][0],BW*.88/pen.b[1][0],BW*.70/pen.b[2][0]]:[BH*.125,BH*.125,BH*.043],yy=tall?[.43,.43+.0*1,.0]:[.40,.565,.715];
  if(tall){yy[1]=yy[0]+fz[0]*1.25/BH;yy[2]=yy[1]+fz[0]*1.15/BH}
- pen.b.forEach(([em,upm,row],i)=>{const fs=fz[i],q=fs/upm,tot=row.reduce((a,[id])=>a+pen.g[id].l,0),u=RO.bye[i][1]/tot;let t=RO.bye[i][0];for(const[id,gx,gy]of row){const g=pen.g[id],T=g.l*u;W2.seq.push({i,g,q:q*d,x:((BW-em*fs)/2+gx*q)*d,y:(BH*yy[i]-gy*q)*d,col:i<2?'#fff0cf':'#efd6a4',b:fs*(i<2?.17:.34)*d,t,T})}});
- for(const S of[W1,W2]){for(let i=0;i<S.n;i++)letter(S,S.seq[i])}if(calm&&!W1.done){W1.seq.forEach(e=>letter(W1,e));W1.n=W1.seq.length;W1.done=true}plan()}
+ pen.b.forEach(([em,upm,row],i)=>{const fs=fz[i],q=fs/upm,tot=row.reduce((a,[id])=>a+pen.g[id].l,0),u=RO.bye[i][1]/tot;let t=RO.bye[i][0];for(const[id,gx,gy]of row){const g=pen.g[id],T=g.l*u;W2.seq.push({i,g,q:q*d,x:((BW-em*fs)/2+gx*q)*d,y:(BH*yy[i]-gy*q)*d,col:i<2?'#fff0cf':'#efd6a4',b:fs*(i<2?.17:.34)*d,t,T});t+=T}});
+ // her own line, in the same hand: one row on a wide screen, two on a tall one
+ const rc=$('rk');rc.width=BW*d;rc.height=BH*d;W3.seq=[];RK.forEach(([em,upm,row],i)=>{const q=rfs/upm,tot=row.reduce((a,[id])=>a+pen.g[id].l,0),u=(RK.length>1?2.9:RO.wr)/tot;let t=i*(RO.wr-2.9);for(const[id,gx,gy]of row){const g=pen.g[id],T=g.l*u;W3.seq.push({i,g,q:q*d,x:((BW-em*rfs)/2+gx*q)*d,y:(b0+i*pitch-gy*q)*d,col:'#fff0cf',b:rfs*.17*d,t,T});t+=T}});
+ for(const S of[W1,W2,W3]){for(let i=0;i<S.n;i++)letter(S,S.seq[i])}if(calm&&!W1.done){W1.seq.forEach(e=>letter(W1,e));W1.n=W1.seq.length;W1.done=true}plan()}
 function letter(S,e){const c=S.c;c.setTransform(e.q,0,0,-e.q,e.x,e.y);if(S.glow){c.save();c.shadowColor='rgba(255,176,72,.55)';c.shadowBlur=e.b;c.fillStyle=e.col;c.fill(e.g.p);c.restore();for(const o of S.seq){if(o===e)break;if(o.i!==e.i)continue;c.setTransform(o.q,0,0,-o.q,o.x,o.y);c.fillStyle=o.col;c.fill(o.g.p)}c.setTransform(e.q,0,0,-e.q,e.x,e.y)}c.fillStyle=e.col;c.fill(e.g.p)}
 function wipe(S){S.n=0;S.done=false;S.c.setTransform(1,0,0,1,0,0);S.c.clearRect(0,0,S.cv.width,S.cv.height);S.nib.style.opacity=0}
 function stroke(S,now){if(!pen||S.done||!S.seq.length)return;let tip=null;const c=S.c;
@@ -124,16 +166,22 @@ function stroke(S,now){if(!pen||S.done||!S.seq.length)return;let tip=null;const 
   for(const s of e.g.s){c.moveTo(s.a[0],s.a[1]);let j=1;for(;j<s.c.length&&s.c[j]<=L;j++)c.lineTo(s.a[j*2],s.a[j*2+1]);let px=s.a[j*2-2],py=s.a[j*2-1];if(j<s.c.length){const r=Math.max(0,(L-s.c[j-1])/((s.c[j]-s.c[j-1])||1));px+=(s.a[j*2]-px)*r;py+=(s.a[j*2+1]-py)*r;c.lineTo(px,py)}tip=[e.x+px*e.q,e.y-py*e.q];L-=s.l;if(L<=0)break}
   c.stroke();c.restore();break}
  if(tip){const d=S.cv.width/S.cv.clientWidth;S.nib.style.opacity=1;S.nib.style.transform=`translate3d(${tip[0]/d}px,${tip[1]/d}px,0)`}else S.nib.style.opacity=0;if(S.n>=S.seq.length)S.done=true}
-function write(dt,f){ink.style.opacity=((.90+.10*f)*ss(RO.write-.1,RO.write+(calm?2:0),P)*(1-ss(RO.swell+.4,RO.swell+4.6,P))).toFixed(3);stroke(W1,P-RO.write);stroke(W2,P);
+function write(dt,f){ink.style.opacity=((.90+.10*f)*ss(RO.write-.1,RO.write+(calm?2:0),P)*(1-ss(RO.off+.1,RO.off+2.8,P))).toFixed(3);stroke(W1,P-RO.write);stroke(W2,P);stroke(W3,P-RO.rock);
+ const ro=1-ss(RO.swell+3,RO.swell+6.4,P);$('rk').style.opacity=(P<RO.rock-.1?0:ro).toFixed(3);by.style.opacity=(ss(RO.rock+RO.wr+.3,RO.rock+RO.wr+2.1,P)*ro).toFixed(3);
  const bye=$('bye');bye.style.opacity=(P<RO.bye[0][0]-.1?0:1-ss(RO.fade[0],RO.fade[1],P)).toFixed(3);bye.style.transform=`scale(${(1+.035*ss(RO.bye[0][0],RO.fade[1],P)).toFixed(4)})`}
 
 const qs=[...document.querySelectorAll('#lines blockquote')],
  // candles: left tall, right tallest, right inner, left middle, left short. 'out' is when each has burned away; the last goes out in the music's pause
- RO={lit:[2.16,3.76,7.16,5.36,9.92],out:[241,261,199,153,107],glow:8.2,heart:11.5,flash:15.0,write:19.2,end:249.6,swell:250.6,bye:[[264.9,3.1],[269.3,3.3],[273.8,3.4]],fade:[282.2,286.2],all:286.3};
-let P=-1,playing=false,qi=-1;
+ RO={lit:[2.16,3.76,7.16,5.36,9.92],out:[241,261,199,153,107],glow:8.2,heart:11.5,flash:15.0,write:19.2,wr:6.4,swell:250.6,bye:[[264.9,3.1],[269.3,3.3],[273.8,3.4]],fade:[282.2,286.2],all:286.3};
+let P=-1,playing=false,qi=-1,CYC=17,FD=3.2,HOLD=9.2,capN=0,base=0;
 function plan(){const w=W1.seq.length?W1.seq[W1.seq.length-1].t+W1.seq[W1.seq.length-1].T:12;RO.photos=RO.write+w+.8;RO.says=RO.photos+7;RO.logo=RO.write+(W1.seq.find(e=>e.i===5)||{t:w}).t;
- // reading time follows the length of each message, scaled so the last one ends exactly on time
- const L=qs.map(q=>Math.max(7.6,4+q.textContent.length*.06)),k=(RO.end-RO.says-2.1*(L.length-1))/L.reduce((a,b)=>a+b,0);let t=RO.says;RO.q=L.map(l=>{const a=t,b=a+l*k;t=b+2.1;return[a,b]})}
+ // the ending is counted back from the swell in the music: her line is written, before that the heart has come to the middle, before that the wall has gone dark
+ RO.rock=RO.swell-3.6-RO.wr;RO.mid=RO.rock-6.6;RO.off=RO.mid-1;RO.qend=RO.off-.4;
+ // reading time follows the length of each message, scaled so the last of her batchmates' messages ends as the wall goes dark
+ const L=qs.map(q=>Math.max(7.6,4+q.textContent.length*.06)),k=(RO.qend-RO.says-2.1*(L.length-1))/L.reduce((a,b)=>a+b,0);let t=RO.says;RO.q=L.map(l=>{const a=t,b=a+l*k;t=b+2.1;return[a,b]});
+ // every photograph hangs once before the wall goes dark: the more there are, the sooner each one gives way to the next
+ const n=$('top').clientWidth/$('top').clientHeight<.95?6:8,N=PH.length,span=RO.off-RO.photos,turns=(N-1)/n+1;CYC=Math.min(17,(span+3.8)/turns);FD=Math.max(2.2,Math.min(3.2,CYC*.2));CYC=Math.max(9,Math.min(17,(span+FD+.8)/turns));HOLD=CYC-2*FD-.8;capN=Math.floor((span-FD-HOLD)/(CYC/n)+.001)+1}
+plan();
 const tune=$('tune');
 function begin(){resetShow();P=0;playing=true;document.body.classList.add('playing');tune.currentTime=0;tune.play().catch(()=>{})}
 // the picture follows the music's own clock, so the two can never drift apart
@@ -144,12 +192,42 @@ document.addEventListener('visibilitychange',()=>{if(!playing)return;document.hi
 // each message takes the largest size that still fits its space
 function fit(){const b=$('lines').clientHeight;for(const q of qs){const p=q.querySelector('p');if(!p)continue;let lo=11,hi=innerHeight*.031;for(let i=0;i<9;i++){const m=(lo+hi)/2;p.style.setProperty('--s',m+'px');if([...q.children].reduce((a,c)=>a+c.offsetHeight,0)+innerHeight*.008<=b)lo=m;else hi=m}p.style.setProperty('--s',lo.toFixed(1)+'px')}}
 document.fonts.ready.then(fit);addEventListener('resize',fit);fit();
-function say(){let k=-1;if(RO.q)RO.q.forEach((q,i)=>{if(P>=q[0]&&P<q[1])k=i});document.body.classList.toggle('said',P>RO.write-1&&P<RO.end+4);$('lines').classList.toggle('lit',P>RO.says-1.5&&P<RO.end+.5);$('lines').classList.toggle('seal',P>=RO.logo&&P<RO.end+1.5);if(k===qi)return;qi=k;qs.forEach((q,i)=>q.classList.toggle('on',i===k))}
+function say(){let k=-1;if(RO.q)RO.q.forEach((q,i)=>{if(P>=q[0]&&P<q[1])k=i});document.body.classList.toggle('said',P>RO.write-1&&P<RO.off+1);$('lines').classList.toggle('lit',P>RO.says-1.5&&P<RO.qend+.5);$('lines').classList.toggle('seal',P>=RO.logo&&P<RO.qend+1.5);if(k===qi)return;qi=k;qs.forEach((q,i)=>q.classList.toggle('on',i===k))}
 // full screen, and a clean picture when the mouse rests
 let rest;const wake=()=>{document.body.classList.remove('idle');clearTimeout(rest);rest=setTimeout(()=>document.body.classList.add('idle'),4500)};for(const e of['pointermove','pointerdown','keydown'])addEventListener(e,wake);wake();
 const big=$('big');big.onclick=()=>{const d=document,p=d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.();if(p)p.catch(()=>big.remove());else if(!d.fullscreenElement&&!d.documentElement.requestFullscreen)big.remove();navigator.wakeLock?.request('screen').catch(()=>{})};
 document.addEventListener('fullscreenchange',()=>{const f=!!document.fullscreenElement;document.body.classList.toggle('fs',f);big.textContent=f?'Exit full screen':'Full screen'});
-const cv=$('gl'),rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(4711),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
+// ---- sharing photographs: each one goes straight from the visitor's phone into the batch's album on Google Drive
+{const API='https://script.google.com/macros/s/AKfycbynvSbKGbbbpwhjrQFfKR6Ltz1FgHXw_dGQauZU3r1PmOcFgiVaHFlWoNGzqoFUwJ5qgA/exec',CHUNK=8*1024*1024,MAXB=30*1024*1024,sh=$('share'),who=$('who'),inp=$('files'),list=$('list'),sum=$('sum'),upl=$('upl'),items=[],here=/(^|\.)pshscvc07\.space$|^localhost$|^127\./.test(location.hostname);let busy=0,mode='direct';
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms)),photo=f=>/^image\//.test(f.type)||/\.(jpe?g|png|gif|webp|heic|heif|bmp|tiff?)$/i.test(f.name),kind=f=>f.type||'image/'+(f.name.split('.').pop()||'jpeg').toLowerCase();
+ try{who.value=localStorage.getItem('bess-from')||''}catch(e){}
+ const openS=()=>{if(sh.open)return;sh.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add('in')))},shutS=()=>{sh.classList.remove('in');setTimeout(()=>sh.open&&sh.close(),850)};
+ upl.onclick=openS;$('shX').onclick=$('shY').onclick=shutS;sh.oncancel=e=>{e.preventDefault();shutS()};sh.onclick=e=>{if(e.target===sh)shutS()};$('pick').onclick=()=>inp.click();if(location.hash==='#upload')openS();
+ const tell=()=>{const n=items.length,d=items.filter(i=>i.state==='done').length,f=items.filter(i=>i.state==='fail').length;sum.textContent=!n?'':d===n?(n>1?`All ${n} photos are saved. Thank you.`:'Your photo is saved. Thank you.'):`${d} of ${n} saved`+(f?`, ${f} not sent`:'')+(busy?'…':'');upl.textContent=busy?'Uploading…':'Upload photos'};
+ const draw=it=>{const pc=it.file.size?Math.min(100,Math.round(it.sent/it.file.size*100)):0;it.el.className=it.state==='done'?'done':it.state==='fail'?'fail':'';it.bar.style.width=(it.state==='done'?100:it.state==='fail'?0:pc)+'%';it.note.textContent=it.state==='fail'?it.err:'';it.st.textContent='';
+  if(it.state==='fail'&&!it.dead){const b=document.createElement('button');b.type='button';b.textContent='Try again';b.onclick=()=>{it.state='wait';it.err='';draw(it);pump()};it.st.append(b)}else it.st.textContent=it.state==='done'?'Saved':it.state==='up'?pc+'%':it.state==='fail'?'Not sent':'Waiting';tell()};
+ inp.onchange=()=>{try{localStorage.setItem('bess-from',who.value.trim())}catch(e){}for(const f of inp.files){const it={file:f,state:'wait',sent:0,url:null,probe:0,err:''},li=it.el=document.createElement('li'),im=document.createElement('img'),mid=document.createElement('div'),nm=document.createElement('b'),bar=document.createElement('i');
+   im.alt='';im.src=URL.createObjectURL(f);im.onerror=()=>{const p=document.createElement('div');p.className='ph';im.replaceWith(p)};nm.textContent=f.name;it.note=document.createElement('small');it.bar=document.createElement('u');bar.append(it.bar);mid.append(nm,it.note,bar);it.st=document.createElement('span');li.append(im,mid,it.st);
+   if(!photo(f)){it.state='fail';it.dead=true;it.err='Only photos can be shared here.'}else if(!f.size){it.state='fail';it.dead=true;it.err='This file is empty.'}else if(f.size>MAXB){it.state='fail';it.dead=true;it.err='This photo is larger than 30 MB.'}
+   items.push(it);list.append(li);draw(it)}inp.value='';pump()};
+ function pump(){while(busy<2){const it=items.find(i=>i.state==='wait');if(!it)break;busy++;send(it).finally(()=>{busy--;pump()})}tell()}
+ async function api(body,tries=4){for(let k=1;;k++){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}),j=await r.json();if(!j.ok&&!j.expired)throw Object.assign(new Error(j.error||'The album did not answer.'),{final:/only photos|empty|larger|too many/i.test(j.error||'')});return j}catch(e){if(e.final||k>=tries)throw e;await sleep(1200*k)}}}
+ const put=(url,blob,from,total,onp)=>new Promise((res,rej)=>{const x=new XMLHttpRequest;x.open('PUT',url);x.setRequestHeader('Content-Range',`bytes ${from}-${from+blob.size-1}/${total}`);let moved=false;x.upload.onprogress=e=>{if(e.loaded>0)moved=true;onp(e.loaded)};
+  x.onload=()=>{if(x.status===308){const r=x.getResponseHeader('Range');res({next:r?+r.split('-')[1]+1:from+blob.size})}else if(x.status===200||x.status===201)res({done:true});else rej(Object.assign(new Error('Google Drive said '+x.status),{status:x.status}))};x.onerror=x.ontimeout=()=>rej(Object.assign(new Error('Connection problem'),{status:0,moved}));x.timeout=180000;x.send(blob)});
+ const b64=blob=>new Promise((res,rej)=>{const r=new FileReader;r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+ async function send(it){const f=it.file,total=f.size;it.state='up';draw(it);
+  try{if(!it.url){const s=await api({action:'start',from:who.value.trim(),name:f.name,type:kind(f),size:total,origin:location.origin},here?4:1);it.url=s.url;it.sent=0}
+   let off=it.sent,fails=0;while(off<total){const end=Math.min(off+CHUNK,total),blob=f.slice(off,end);
+    try{const r=mode==='direct'?await put(it.url,blob,off,total,n=>{it.sent=off+n;draw(it)}):await api({action:'chunk',url:it.url,from:off,total,data:await b64(blob)},2);if(r.done){off=total;break}if(r.expired)throw Object.assign(new Error('expired'),{expired:true});off=r.next||end;it.sent=off;fails=0;draw(it)}
+    catch(e){if(e.expired){it.url=null;it.sent=0;throw e}
+     // the first piece was refused twice without a byte moving: this browser will not send straight to Drive, so pass the photo through the script instead
+     if(mode==='direct'&&e.status===0&&off===0&&!e.moved&&navigator.onLine!==false&&++it.probe>=2){mode='relay';continue}
+     if(++fails>6)throw e;await sleep(Math.min(15000,1500*fails));const st=await api({action:'status',url:it.url,total}).catch(()=>null);if(st&&st.done){off=total;break}if(st&&st.expired){it.url=null;it.sent=0;throw new Error('expired')}if(st&&st.ok){off=st.next;it.sent=off;draw(it)}}}
+   it.sent=total;it.state='done'}
+  catch(e){it.state='fail';it.err=e.message==='expired'?'It took too long. Please try again.':e.final?e.message:!here?'Photos can be shared from the public page, bess.pshscvc07.space.':navigator.onLine===false?'You seem to be offline.':e.message||'It could not be sent.'}
+  draw(it)}
+}
+const cv=$('gl'),rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(4711),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)},glide=v=>{v=Math.min(1,Math.max(0,v));return v*v*v*(v*(v*6-15)+10)};
 let gl;try{gl=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){}
 if(gl){
 let sharp=1;const res=()=>gl.setPixelRatio(sharp*Math.min(devicePixelRatio||1,2,Math.sqrt(3.8e6/(cv.clientWidth*cv.clientHeight||1))));gl.sortObjects=true;
@@ -179,7 +257,7 @@ const PRF=`uniform sampler2D m;uniform vec2 s;uniform float a;void main(){float 
  vec3 c=texture2D(m,clamp((q-b)/(s-2.*b),0.,1.)).rgb;float g=dot(c,vec3(.34,.5,.16));c=mix(vec3(g),c,.5);vec3 k=mix(vec3(.90,.84,.72),c,in_);
  float l=candle(w+R*.5);vec3 warm=mix(vec3(1.,.74,.42),vec3(1.,.90,.68),smoothstep(.1,1.2,l));k*=warm*(.60*am+.48*smoothstep(.1,1.2,l));
  k+=vec3(1.,.8,.45)*.05*smoothstep(.55,1.,vn(vec2(q.x/s.x*2.+t*.13,q.y/s.y*2.-t*.09)))*l;gl_FragColor=vec4(k,a*smoothstep(0.,1.4,min(e.x,e.y)));}`;
-const maps=PH.map(p=>tex(`pr/${p[0]}.jpg`)),slots=[];
+const slots=[],hold=n=>{const e={n,ok:false,at:0};e.t=TL.load(`pr/${PH[n][0]}.jpg`,()=>{e.ok=true;e.at=performance.now()});e.t.anisotropy=4;return e},drop=e=>{if(e)e.t.dispose()};
 // ---- candles
 const CX=[0,1,2,3,4],CL=[[.041,.0205],[.958,.0215],[.912,.0180],[.087,.0172],[.129,.0160]],CP=[[.075,.021],[.925,.022],[.82,.017],[.185,.017],[.275,.015]],STUB=.020,H0=RO.lit.map((l,i)=>STUB+(RO.out[i]-l)*.32/(RO.out[1]-RO.lit[1]));
 const BOD=`uniform float s,o,ht,h0,k,br,em,hw,yb;uniform vec2 z;
@@ -295,37 +373,35 @@ shadowMesh.material.map=soft(O,86,36,true);
 const GL={m:{value:soft(O,66,34)},a:{value:0},k:{value:0},z:{value:.1}},glow=mk(quad,new THREE.ShaderMaterial({uniforms:GL,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:`varying vec2 u;uniform sampler2D m;uniform float a,k,z;void main(){vec2 p=(u-.5)*4.4;float r=length(p)/(2.2*z),d=max(0.,1.-r);float o=pow(d,3.2)*.62+exp(-r*r*70.)*.95;vec2 q=abs(p);float h=texture2D(m,.5+p*.2695).a*smoothstep(1.8,1.45,max(q.x,q.y)),e=h*(1.-h)*4.;float s=e*.20+h*.46+pow(max(0.,1.-length(p*vec2(1.,.95))/2.1),2.6)*.62;float v=mix(o,s,k)*a;gl_FragColor=vec4(mix(vec3(1.,.70,.30),vec3(1.,.95,.80),clamp(v*.9,0.,1.))*v,1.);}`}),54,hang);glow.scale.set(4.4,4.4,1);
 // ---- layout in screen pixels
-let W,H,S,CYh,CZ,DW,portrait;const Pz=-260;let ks=1;
+let W,H,S,CYh,CZ,DW,portrait,Sa=1,CYa=0,CY0=0;const Pz=-260;let ks=1;
 const SLP=[[.20,.115,.36,-4],[.83,.15,.34,3.5],[.075,.315,.29,3],[.94,.345,.30,-3.5],[.085,.482,.26,-3],[.925,.49,.26,3.5]],SLL=[[.095,.235,.325,-3],[.270,.205,.27,2.5],[.140,.560,.300,2],[.314,.398,.220,-3],[.905,.235,.325,3.5],[.730,.205,.27,-2],[.860,.555,.300,-2.5],[.686,.398,.220,3]];
 function size(){
  res();W=cv.clientWidth;H=cv.clientHeight;gl.setSize(W,H,false);cam.aspect=W/H;CZ=H/2/Math.tan(13*Math.PI/180);cam.position.set(0,0,CZ);cam.near=CZ*.2;cam.far=CZ*4;cam.updateProjectionMatrix();ks=(CZ-Pz)/CZ;portrait=W/H<.95;U.R.value.set(W,H);
- S=portrait?Math.min(W*.40,H*.205):H*.240;const top=H*(portrait?.125:.036),cy=top+S*.94;CYh=H/2-cy;piv.position.set(0,H/2+H*.25,0);hang.position.y=CYh-piv.position.y;hang.scale.setScalar(S);const len=(H/2+H*.05-CYh)/S;rb.material.uniforms.len.value=rf.material.uniforms.len.value=len;
+ S=portrait?Math.min(W*.40,H*.205):H*.240;const top=H*(portrait?.125:.036),cy=top+S*.94;CYh=H/2-cy;CY0=cy;Sa=S;CYa=CYh;piv.position.set(0,H/2+H*.25,0);hang.position.y=CYh-piv.position.y;hang.scale.setScalar(S);const len=(H/2+H*.05-CYh)/S;rb.material.uniforms.len.value=rf.material.uniforms.len.value=len;
  sayAt(cy+S*.965+H*(portrait?.012:.010));
  wall.scale.set(W,H,1);wall.position.z=0;
- for(const s of slots){sc.remove(s.p,s.s);s.p.material.dispose();s.s.material.dispose()}slots.length=0;
- const L=portrait?SLP:SLL,base=portrait?W:H;L.forEach((l,i)=>{const um={m:{value:null},s:{value:new V2(1,1)},a:{value:0}},us={s:{value:new V2(1,1)},a:{value:0},b:{value:base*.03}};slots.push({l,i,w:l[2]*base,um,us,s:add(mat(SHF,us),4+i*2),p:add(mat(PRF,um),5+i*2),n:-1,ph:-1})});
- used=0;for(const s of slots)s.n=-1;
+ for(const s of slots){sc.remove(s.p,s.s);s.p.material.dispose();s.s.material.dispose();drop(s.cur);drop(s.nxt)}slots.length=0;
+ const L=portrait?SLP:SLL,bw=portrait?W:H,ord=L.length>6?[0,5,3,6,1,4,2,7]:[0,3,1,4,2,5];L.forEach((l,i)=>{const um={m:{value:null},s:{value:new V2(1,1)},a:{value:0}},us={s:{value:new V2(1,1)},a:{value:0},b:{value:bw*.03}};slots.push({l,i,o:ord.indexOf(i),w:l[2]*bw,um,us,s:add(mat(SHF,us),4+i*2),p:add(mat(PRF,um),5+i*2),n:0,k:-9,cur:null,nxt:null})});
  cans.forEach((c,i)=>{const[x,w]=(portrait?CP:CL)[i],hw=w*(portrait?W*1.55:W),h0=H0[i]*H*(portrait?.72:1),yb=H*(portrait?.030:.052);c.w=hw*2;c.x=x*W;c.H=h0;c.Y=yb;c.hw.value=hw;c.h0.value=h0;c.yb.value=yb;const zx=hw*4.6,zy=yb+h0+hw*1.4;c.z.value.set(zx,zy);c.b.scale.set(zx,zy,1);c.b.position.set(c.x-W/2,zy/2-H/2,0);c.fh=hw*3.5;c.m.scale.set(hw*7,H*.42,1)});
  for(const b of bok){const r=b.s*Math.max(W*.9,H);b.m.scale.set(r,r,1);b.m.position.set((b.x-.5)*W,(b.y-.5)*H,0)}
 }
-let used=0;const CYC=17,IN=3.2,HOLD=9.2,OUT=3.2;
 // ---- touch: the heart can be turned, and settles back by itself
-let B=0,tw=null,next=18,vel=0,drag=null,face_=0,om=0,pA=0,stir=0,pass_=false;
+let B=0,tw=null,next=18,vel=0,drag=null,face_=0,om=0,pA=0,stir=0,pass_=false,mid_=false;
 const turn=(n,d,out)=>tw={a:B,b:n*Math.PI,t:0,d,out};
 cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,m:0,l:e.clientX,t:performance.now()};tw=null;vel=0;wq=0;wT=0;cv.style.cursor='grabbing'};
 addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.l,n=performance.now();drag.l=e.clientX;drag.m+=Math.abs(d);B+=d*.0085;vel=mix(vel,d*.0085/Math.max(.008,(n-drag.t)/1000),.4);drag.t=n});
 const up=e=>{if(!drag)return;const tap=drag.m<6&&Math.abs(e.clientY-drag.y)<8;drag=null;cv.style.cursor='grab';{const n=Math.round((B+vel*.28)/Math.PI);turn(n,Math.min(5.6,2.2+Math.abs(n*Math.PI-B)*1.1),true)}if(!tap||e.type==='pointercancel'||e.target!==cv)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
- if(Math.hypot(x-W/2,y-(H/2-CYh))<S*.8)return;for(let i=slots.length;i--;){const s=slots[i];if(s.um.a.value>.35&&Math.abs(x-s.x)<s.um.s.value.x/2&&Math.abs(y-s.y)<s.um.s.value.y/2)return open_(s.n)}};
+ if(Math.hypot(x-W/2,y-(H/2-CYa))<Sa*.8)return;for(let i=slots.length;i--;){const s=slots[i];if(s.um.a.value>.35&&Math.abs(x-s.x)<s.um.s.value.x/2&&Math.abs(y-s.y)<s.um.s.value.y/2)return open_(s.n)}};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 // the wheel turns the heart while the pointer is over it; when the wheel rests, the heart glides to its nearest face
 let wq=0,wT=0;
-const onHeart=(x,y)=>{const px=(x-W/2)/S,py=(H/2-CYh-y)/S;let c=false;for(let i=0,j=N-1;i<N;j=i++){const a=O[i],b=O[j];if((a[1]>py)!==(b[1]>py)&&px<(b[0]-a[0])*(py-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+const onHeart=(x,y)=>{const px=(x-W/2)/Sa,py=(H/2-CYa-y)/Sa;let c=false;for(let i=0,j=N-1;i<N;j=i++){const a=O[i],b=O[j];if((a[1]>py)!==(b[1]>py)&&px<(b[0]-a[0])*(py-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
 cv.addEventListener('wheel',e=>{const r=cv.getBoundingClientRect();if(drag||full.open||HR.value<.5||!onHeart(e.clientX-r.left,e.clientY-r.top))return;e.preventDefault();
  const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?H:1);if(!d)return;tw=null;wq+=Math.max(-260,Math.min(260,d))*.0085;wT=performance.now()},{passive:false});
 const full=$('full'),pic=full.querySelector('img'),open_=n=>{pic.src=`img/${PH[n][0]}.jpg`;pic.alt=PH[n][2];full.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>full.classList.add('in')))},shut=()=>{full.classList.remove('in');setTimeout(()=>full.open&&full.close(),850)};
 full.onclick=e=>{if(e.target!==pic)shut()};full.oncancel=e=>{e.preventDefault();shut()};
 
-function resetShow(){if(!calm)wipe(W1);wipe(W2);B=0;tw=null;wq=0;wT=0;face_=0;PU.m.value=pics[0];next=RO.photos+3;used=0;for(const s of slots){s.ph=-1;s.um.a.value=0}qi=-2}
+function resetShow(){if(!calm)wipe(W1);wipe(W2);wipe(W3);B=0;tw=null;wq=0;wT=0;face_=0;mid_=false;PU.m.value=pics[0];next=RO.photos+3;if(capN<PH.length&&P>RO.photos)base=(base+capN)%PH.length;for(const s of slots){drop(s.cur);drop(s.nxt);s.cur=s.nxt=null;s.k=-9;s.um.a.value=0}qi=-2}
 let T=0,last=0,seen=true,slow=0,cnt=0;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>location.reload(),1500)});new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
 function frame(now){
  requestAnimationFrame(frame);const real=(now-last)/1000,dt=Math.min(.05,real);last=now;if(!seen)return;if(playing){tick(real);if(P>RO.all+2.5)begin()}if(real<.5&&!document.hidden){slow+=real;if(++cnt===120){if(slow/120>.034&&sharp>.5){sharp*=.82;res();gl.setSize(W,H,false)}slow=cnt=0}}T+=dt;const t=T;U.t.value=calm?0:t%3000;
@@ -342,14 +418,17 @@ function frame(now){
  // heart: a slow pendulum and twist; now and then it turns right over, and each side holds another picture
  if(wq&&!drag&&!tw){const st=calm?wq:wq*(1-Math.exp(-(playing?Math.min(.25,real):dt)*10));B+=st;wq-=st;next=Math.max(next,P+9.5)}
  if(wT&&!drag&&!tw&&now-wT>320&&Math.abs(wq)<.03){const n=Math.round((B+wq)/Math.PI);wq=0;wT=0;turn(n,Math.min(4,1.5+Math.abs(n*Math.PI-B)*1.2),false)}
- const m=calm?0:1;if(tw&&!drag){tw.t+=playing?Math.min(.25,real):dt;const k=Math.min(1,tw.t/tw.d),e=tw.out?1-Math.pow(1-k,3):k*k*k*(k*(k*6-15)+10);B=mix(tw.a,tw.b,e);if(k===1){tw=null;next=P+9.5}}else if(!drag&&P>next&&P<RO.end-9.5&&!full.open){if(calm){B+=Math.PI;next=P+12}else turn(Math.round(B/Math.PI)+1,8.8)}
+ const m=calm?0:1;if(tw&&!drag){tw.t+=playing?Math.min(.25,real):dt;const k=Math.min(1,tw.t/tw.d),e=tw.out?1-Math.pow(1-k,3):k*k*k*(k*(k*6-15)+10);B=mix(tw.a,tw.b,e);if(k===1){tw=null;next=P+9.5}}else if(!drag&&P>next&&P<RO.mid-9.5&&!full.open){if(calm){B+=Math.PI;next=P+12}else turn(Math.round(B/Math.PI)+1,8.8)}
  const A=B+m*(.34*Math.sin(t*.23)+.12*Math.sin(t*.485+1.2)),side=Math.round(A/Math.PI),yaw=A-side*Math.PI;if(dt>0)om+=((A-pA)/dt-om)*(1-Math.exp(-dt*14));pA=A;if(calm)om=0;
  if(side!==face_){face_=side;if(SM.T.value>2400)SM.T.value=60;PU.m.value=pics[((side%3)+3)%3]}
  const turned=ss(.62,1.42,Math.abs(yaw));PU.dis.value=turned;
  // the flash: crosses once as the face turns away, once as the new one arrives
  const pq=yaw/(Math.PI/2)*(om<0?-1:1),q0=pq>0?pq/.78:(pq+.90)/.82,first=(P-(P>200?RO.swell+.8:RO.flash))/3.4,fw=first>0&&first<1?Math.sin(first*Math.PI)*.8:ss(.21,.50,Math.abs(om));FL.sw.value=first>0&&first<1?mix(-1.5,1.5,first):(om<0?-1:1)*mix(-1.35,1.35,q0);
- HR.value=ss(RO.heart,RO.heart+5.4,P)*(1-ss(RO.swell+3.2,RO.swell+6.6,P));GL.a.value=ss(RO.glow,RO.glow+4.6,P)*(1-ss(RO.heart+2.1,RO.heart+6.6,P))*(1+.10*Math.sin(P*2.3));GL.a.value+=.36*ss(RO.swell+.6,RO.swell+3.6,P)*(1-ss(RO.swell+3.6,RO.swell+7,P));GL.k.value=ss(RO.heart-1.6,RO.heart+2.2,P);hang.scale.setScalar(S*(1+.10*ss(RO.swell-1,RO.swell+7,P)));GL.z.value=mix(.10,.80,ss(RO.glow,RO.heart+.6,P));glow.visible=GL.a.value>.002;FL.fw.value=fw*1.05;
- if(fw>.6&&!pass_){pass_=true;const sh_=$('shine');sh_.classList.remove('go');void sh_.offsetWidth;if(W1.done&&P<RO.end)sh_.classList.add('go')}else if(fw<.05)pass_=false;
+ // the ending: the wall is bare; the heart turns to her first picture, comes down to the middle of the room and grows
+ if(!mid_&&P>=RO.mid&&P<RO.mid+1){mid_=true;const sd=Math.round(B/Math.PI),r=((sd%3)+3)%3,to=sd+(r===1?-1:r?1:0);if(!drag){if(calm)B=to*Math.PI;else if(r||Math.abs(B-sd*Math.PI)>.01)turn(to,6.2,false)}}
+ const ce=calm?+(P>RO.mid+1.6):glide((P-RO.mid)/6.2);Sa=S*mix(1,END.z,ce)*(1+.06*ss(RO.swell-1,RO.swell+7,P));CYa=H/2-mix(CY0,END.cy,ce);hang.position.y=CYa-piv.position.y;hang.scale.setScalar(Sa);rb.material.uniforms.len.value=rf.material.uniforms.len.value=(H/2+H*.05-CYa)/Sa;
+ HR.value=ss(RO.heart,RO.heart+5.4,P)*(1-ss(RO.swell+3.2,RO.swell+6.6,P))*(calm?1-ss(RO.mid,RO.mid+1.5,P)*(1-ss(RO.mid+1.7,RO.mid+3.2,P)):1);GL.a.value=ss(RO.glow,RO.glow+4.6,P)*(1-ss(RO.heart+2.1,RO.heart+6.6,P))*(1+.10*Math.sin(P*2.3));GL.a.value+=.36*ss(RO.swell+.6,RO.swell+3.6,P)*(1-ss(RO.swell+3.6,RO.swell+7,P));GL.k.value=ss(RO.heart-1.6,RO.heart+2.2,P);GL.z.value=mix(.10,.80,ss(RO.glow,RO.heart+.6,P));glow.visible=GL.a.value>.002;FL.fw.value=fw*1.05;
+ if(fw>.6&&!pass_){pass_=true;const sh_=$('shine');sh_.classList.remove('go');void sh_.offsetWidth;if(W1.done&&P<RO.off)sh_.classList.add('go')}else if(fw<.05)pass_=false;
  star.forEach((q,i)=>{let b=null,bd=9;for(const p of i?lower:upper){const d=Math.abs(p[0]*.88+p[1]*.4-FL.sw.value);if(d<bd){bd=d;b=p}}q.position.x=b[0]*Math.cos(yaw);q.position.y=b[1];const z=(i?.55:.85)*(.7+.3*fw);q.scale.set(z,z,1);q.rotation.z=.3+t*.2;q.material.uniforms.a.value=bd<.16?fw*(i?.6:1)*HR.value:0});
  stir+=(Math.min(1.5,Math.abs(om))-stir)*(1-Math.exp(-dt*1.5));SM.T.value+=dt*(calm?.4:1+stir*.6);SM.st.value=stir;SM.f.value=f;
  piv.rotation.z=m*(.016*Math.sin(t*.44)+.007*Math.sin(t*.715+.6));heart.rotation.set(m*(.055*Math.sin(t*.305+.4)),yaw,m*.012*Math.sin(t*.55));
@@ -358,16 +437,20 @@ function frame(now){
  const g=.90+.10*f;PU.c.value.set(g*1.03,g*.99,g*.93);const zm=1+m*.018*Math.sin(t*.27);por.scale.set(1.5*ZP*zm,1.36*ZP*zm,1);
  cam.position.x=m*W*.006*Math.sin(t*.31);cam.lookAt(0,0,0);
  // the heart's shadow leans away from the flames
- const sx=-lx*S*1.1+Math.sin(piv.rotation.z)*H*.5;shadowMesh.scale.set(S*3.45*Math.max(.17,Math.cos(yaw)),S*3.45,1);shadowMesh.position.set(sx,CYh+S*(.34+.22*(f-1)*4),0);shadowMesh.material.opacity=(.60+.12*(1.6-f))*HR.value;
- // prints come and go, never two of the same
- const ord=slots.length>6?[0,5,3,6,1,4,2,7]:[0,3,1,4,2,5],gone=1-ss(RO.end-.8,RO.end+3.2,P);for(const s of slots){const c=(P-RO.photos-ord.indexOf(s.i)*CYC/slots.length)/CYC;if(!(c>=0)){s.um.a.value=s.us.a.value=0;s.p.visible=s.s.visible=false;continue}s.p.visible=s.s.visible=true;const k=Math.floor(c),a=(c-k)*CYC;if(s.ph!==k){s.ph=k;const on=slots.filter(o=>o!==s&&o.um.a.value>0).map(o=>o.n);const N_=PH.length;let n=used%N_,q=0;while(on.includes(n)&&q++<N_)n=++used%N_;used++;s.n=n;s.um.m.value=maps[n];const r=PH[n][1];const w_=s.w*(r>1.2?(!portrait&&s.l[1]>.5?.80:.92):1);s.um.s.value.set(w_*Math.sqrt(r/.8),w_*Math.sqrt(.8/r)/.8);s.us.s.value.copy(s.um.s.value)}
-  const o=ss(0,IN,a)*(1-ss(IN+HOLD,IN+HOLD+OUT,a))*gone,z=1+.05*a/CYC,sz=s.um.s.value,mg=sz.x*.53;let X=PH[s.n][1]>1.2?Math.max(mg,Math.min(W-mg,s.l[0]*W)):s.l[0]*W;const low=!portrait&&s.l[1]>.5,sd=s.l[0]>.5?1:-1,Y=(s.l[1]-(low&&PH[s.n][1]>1.2?.062:0))*H-a*.35*m;if(low){const nx=W/2+sd*(.497*H+sz.x*.54);X=sd>0?Math.min(W-sz.x*.5,Math.max(X,nx)):Math.max(sz.x*.5,Math.min(X,nx))}s.x=X;s.y=Y;s.um.a.value=o*.96;s.us.a.value=o*.78;
+ const sx=-lx*Sa*1.1+Math.sin(piv.rotation.z)*H*.5;shadowMesh.scale.set(Sa*3.45*Math.max(.17,Math.cos(yaw)),Sa*3.45,1);shadowMesh.position.set(sx,CYa+Sa*(.34+.22*(f-1)*4),0);shadowMesh.material.opacity=(.60+.12*(1.6-f))*HR.value;
+ // prints come and go, each in its turn, so that every photograph has hung before the wall goes dark
+ const n_=slots.length,N_=PH.length,gone=1-ss(RO.off,RO.off+4,P);for(const s of slots){const c=(P-RO.photos-s.o*CYC/n_)/CYC,k=Math.floor(c),a=(c-k)*CYC,want=q=>(base+q*n_+s.o)%N_;
+  if(!(c>-8/CYC)||gone<=0||RO.photos+(k+s.o/n_)*CYC>RO.off-FD){drop(s.cur);drop(s.nxt);s.cur=s.nxt=null;s.k=-9;s.um.a.value=s.us.a.value=0;s.p.visible=s.s.visible=false;continue}
+  if(k<0){if(!s.nxt)s.nxt=hold(want(0));s.um.a.value=s.us.a.value=0;s.p.visible=s.s.visible=false;continue}
+  if(s.k!==k){s.k=k;const n=want(k);drop(s.cur);if(s.nxt&&s.nxt.n===n)s.cur=s.nxt;else{drop(s.nxt);s.cur=hold(n)}s.nxt=null;s.n=n;s.um.m.value=s.cur.t;const r=PH[n][1],w_=s.w*(r>1.2?(!portrait&&s.l[1]>.5?.80:.92):1);s.um.s.value.set(w_*Math.sqrt(r/.8),w_*Math.sqrt(.8/r)/.8);s.us.s.value.copy(s.um.s.value)}
+  if(!s.nxt&&a>CYC-8&&RO.photos+(k+1+s.o/n_)*CYC<RO.off-FD)s.nxt=hold(want(k+1));s.p.visible=s.s.visible=true;
+  const o=ss(0,FD,a)*(1-ss(FD+HOLD,FD+HOLD+FD,a))*gone*(s.cur.ok?ss(0,1.2,(now-s.cur.at)/1000):0),z=1+.05*a/CYC,sz=s.um.s.value,mg=sz.x*.53;let X=PH[s.n][1]>1.2?Math.max(mg,Math.min(W-mg,s.l[0]*W)):s.l[0]*W;const low=!portrait&&s.l[1]>.5,sd=s.l[0]>.5?1:-1,Y=(s.l[1]-(low&&PH[s.n][1]>1.2?.062:0))*H-a*.35*m;if(low){const nx=W/2+sd*(.497*H+sz.x*.54);X=sd>0?Math.min(W-sz.x*.5,Math.max(X,nx)):Math.max(sz.x*.5,Math.min(X,nx))}s.x=X;s.y=Y;s.um.a.value=o*.96;s.us.a.value=o*.78;
   s.p.scale.set(sz.x*z,sz.y*z,1);s.p.position.set(X-W/2,H/2-Y,0);s.p.rotation.z=s.l[3]*Math.PI/180+m*.006*Math.sin(t*.5+s.i);
   let ax=0,ay=0;for(let j=0;j<3;j++){const l=U.fl.value[j],d=[X-l.x,(H-Y)-l.y],r=Math.hypot(...d);ax+=d[0]/r*l.z;ay+=d[1]/r*l.z}const b=s.us.b.value,rr=s.w*.072;s.s.scale.set((sz.x+4*b)*z,(sz.y+4*b)*z,1);s.s.position.set(X-W/2+ax*rr-lx*s.w*.26,H/2-Y+ay*rr*(1+(f-1)*2.4),0);s.s.rotation.z=s.p.rotation.z}
  for(const b of bok)b.m.material.uniforms.a.value=b.k*am*(.72+.28*Math.sin(m*t*.55+b.p));
  if(P>274&&P<RO.all+2&&playing){write(dt,f);say();return}gl.setRenderTarget(rt);gl.render(ssc,scam);gl.setRenderTarget(null);gl.render(sc,cam);write(dt,f);say();
 }
-addEventListener('resize',size);size();T=IN+1.2;requestAnimationFrame(n=>{last=n;frame(n);cv.classList.add('on')});
+addEventListener('resize',size);size();T=4.4;requestAnimationFrame(n=>{last=n;frame(n);cv.classList.add('on')});
 }
 }
 </script>
